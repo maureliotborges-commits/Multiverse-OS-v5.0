@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Multiverse OS v5.5 — Console Interdimensional</title>
+
+  <!-- iOS Safari PWA Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Multiverse OS" />
+  <meta name="theme-color" content="#070b14" />
+
+  <!-- Inline SVG Portal Icons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23070b14'/%3E%3Ccircle cx='64' cy='64' r='50' fill='%2339ff14'/%3E%3Ccircle cx='64' cy='64' r='34' fill='%2310b981'/%3E%3Cpath d='M64 26c20 0 38 18 38 38s-18 38-38 38c-15 0-26-11-26-26 0-11 9-20 20-20 8 0 14 6 14 14' fill='none' stroke='%23070b14' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23070b14'/%3E%3Ccircle cx='90' cy='90' r='68' fill='%2339ff14'/%3E%3Ccircle cx='90' cy='90' r='46' fill='%2310b981'/%3E%3Cpath d='M90 36c30 0 54 24 54 54s-24 54-54 54c-22 0-38-16-38-38 0-16 13-30 30-30 12 0 22 10 22 22' fill='none' stroke='%23070b14' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS & Inter Font -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            space: '#070b14',
+            panel: '#0d1424',
+            meeseeks: '#38bdf8',
+            galaxy: '#a855f7'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --accent: #39ff14;
+      --accent2: #10b981;
+      --accent-glow: rgba(57, 255, 20, 0.25);
+      --bg-glow-1: rgba(57, 255, 20, 0.11);
+      --bg-glow-2: rgba(16, 185, 129, 0.08);
+    }
+
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-glow-1) 0%, transparent 40%),
+        radial-gradient(circle at 88% 16%, var(--bg-glow-2) 0%, transparent 42%),
+        radial-gradient(circle at 50% 92%, rgba(168, 85, 247, 0.08) 0%, transparent 48%);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    .safe-header { padding-top: calc(8px + var(--safe-top)); }
+    .safe-nav { padding-bottom: calc(6px + var(--safe-bottom)); }
+    .glow-accent { box-shadow: 0 0 20px var(--accent-glow), inset 0 0 12px rgba(255,255,255,0.03); }
+
+    /* Permanent Dimension Card Frames */
+    .frame-c137 {
+      border: 2px solid #39ff14 !important;
+      box-shadow: 0 0 15px rgba(57, 255, 20, 0.24), inset 0 0 14px rgba(16, 185, 129, 0.14);
+      background: linear-gradient(145deg, rgba(57,255,20,0.08), rgba(7,11,20,0.96) 55%, rgba(16,185,129,0.08));
+    }
+    .frame-cronenberg {
+      border: 2px solid #f59e0b !important;
+      border-radius: 1.3rem 0.8rem 1.3rem 0.8rem !important;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.3), inset 0 0 16px rgba(245, 158, 11, 0.16);
+      background: radial-gradient(circle at 90% 10%, rgba(244,63,94,0.16), transparent 50%), linear-gradient(145deg, #1f0a12, #070b14);
+    }
+    .frame-espiga {
+      border: 2px solid #facc15 !important;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.28), inset 0 0 14px rgba(132, 204, 22, 0.16);
+      background: repeating-linear-gradient(45deg, rgba(250,204,21,0.05) 0px, rgba(250,204,21,0.05) 6px, transparent 6px, transparent 12px), linear-gradient(145deg, #1c1705, #070b14);
+    }
+    .frame-microverso {
+      border: 2px solid #22d3ee !important;
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.3), inset 0 0 14px rgba(37, 99, 235, 0.2);
+      background: linear-gradient(rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.06) 1px, transparent 1px), linear-gradient(145deg, #061529, #070b14);
+      background-size: 16px 16px, 16px 16px, 100% 100%;
+    }
+    .frame-cidadela {
+      border: 2px solid #8b5cf6 !important;
+      outline: 1px solid rgba(196, 181, 253, 0.4);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.3), inset 0 0 16px rgba(67, 56, 202, 0.25);
+      background: linear-gradient(135deg, rgba(139,92,246,0.18), #090b24 50%, rgba(99,102,241,0.12));
+    }
+    .frame-espelho9 {
+      border: 2px solid #ec4899 !important;
+      box-shadow: -3px 0 12px rgba(236, 72, 153, 0.34), 3px 0 12px rgba(244, 114, 182, 0.34), inset 0 0 14px rgba(192, 38, 211, 0.16);
+      background: linear-gradient(145deg, rgba(236,72,153,0.14), #070b14 50%, rgba(168,85,247,0.14));
+    }
+
+    @keyframes scanLaser { 0%,100%{top:0%;opacity:.85} 50%{top:94%;opacity:1} }
+    .animate-laser { animation: scanLaser 1.15s ease-in-out infinite; }
+    @keyframes shakeStress {
+      0%,100%{transform:translate(0,0) rotate(0)}
+      25%{transform:translate(-3px,1px) rotate(-3deg)}
+      50%{transform:translate(3px,-1px) rotate(3deg)}
+      75%{transform:translate(-2px,-1px) rotate(-2deg)}
+    }
+    .animate-shake { animation: shakeStress 0.2s linear infinite; }
+    @keyframes hitFlash {
+      0%{transform:translateX(0);filter:brightness(1)}
+      25%{transform:translateX(-8px);filter:brightness(2)}
+      50%{transform:translateX(8px);filter:brightness(1.5)}
+      100%{transform:translateX(0);filter:brightness(1)}
+    }
+    .animate-hit { animation: hitFlash 0.35s ease-out; }
+    @keyframes portalFlash {
+      0%{opacity:0;transform:scale(0.2)}
+      40%{opacity:0.95;transform:scale(1.4)}
+      100%{opacity:0;transform:scale(2.5)}
+    }
+    .animate-portal-flash { animation: portalFlash 0.65s ease-out forwards; }
+    @keyframes slideInToast {
+      0%{transform:translateX(115%);opacity:0}
+      100%{transform:translateX(0);opacity:1}
+    }
+    .toast-enter { animation: slideInToast 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .map-fullscreen {
+      position: fixed !important; inset: 0 !important; z-index: 60 !important;
+      height: 100dvh !important; width: 100vw !important; border-radius: 0 !important; border: none !important;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #070b14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Portal Dimension Switch Flash Overlay -->
+  <div id="portal-flash-overlay" class="hidden fixed inset-0 z-[95] pointer-events-none flex items-center justify-center">
+    <div id="portal-flash-circle" class="w-64 h-64 rounded-full blur-md"></div>
+  </div>
+
+  <!-- ==================== FIXED 3-ROW IPHONE HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-space/95 backdrop-blur-md border-b border-slate-800/90 px-3.5 sm:px-5 pb-2.5 safe-header">
+    <div class="max-w-5xl mx-auto space-y-2">
+      <!-- Line 1: Green Portal Logo + MULTIVERSE OS + v5.5 + Full Rank -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 14px var(--accent-glow);">
+          <svg class="w-6 h-6 text-space" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3a6 6 0 0 1 6 6c0 4-6 6-6 12" />
+            <path d="M12 21a6 6 0 0 1-6-6c0-4 6-6 6-12" />
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-none whitespace-nowrap">
+              MULTIVERSE <span style="color:var(--accent)">OS</span>
+            </h1>
+            <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 font-black leading-none" style="color:var(--accent2)">v5.5</span>
+          </div>
+          <p class="text-[11px] text-slate-300 font-semibold mt-1 leading-tight" id="hud-subtitle">Estagiário da Garagem • C-137</p>
+        </div>
+      </div>
+
+      <!-- Line 2: Dimension Selector + 5 Circular Buttons -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-open-dimensions" type="button"
+          class="px-3 py-1.5 rounded-xl bg-slate-900/95 border text-xs font-black flex items-center gap-1.5 transition active:scale-95 shrink-0"
+          style="border-color: var(--accent); color: var(--accent); box-shadow: 0 0 10px var(--accent-glow);">
+          <span>🌀</span>
+          <span id="hud-dim-code">C-137</span>
+          <span class="text-[10px] opacity-80">▾</span>
+        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-toggle-sfx" type="button" title="Efeitos Sonoros" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90"><span id="sfx-icon">🔊</span></button>
+          <button id="btn-toggle-voice" type="button" title="Voz (TTS)" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90"><span id="voice-icon">🗣️</span></button>
+          <button id="btn-header-notif" type="button" title="Notificações" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90"><span id="notif-icon">🔔</span></button>
+          <button id="btn-open-backup" type="button" title="Cofre de Backup" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 flex items-center justify-center text-xs active:scale-90">💾</button>
+          <button id="btn-open-reset" type="button" title="Resetar Progresso" class="w-[34px] h-[34px] rounded-full bg-slate-800/90 border border-slate-700 hover:border-rose-500 flex items-center justify-center text-xs active:scale-90">🗑️</button>
+        </div>
+      </div>
+
+      <!-- Line 3: Level / XP + Active Dimension Bonus + Neon XP Bar -->
+      <div class="space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="font-black" style="color:var(--accent)" id="hud-level">Nível 1</span>
+            <span class="text-slate-500">•</span>
+            <span class="text-slate-300 font-semibold" id="hud-xp">0 / 500 XP</span>
+          </div>
+          <span id="hud-dim-bonus" class="text-[10px] font-bold text-slate-300">+10% XP geral</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-800/90 rounded-full overflow-hidden">
+          <div id="hud-xp-bar" class="h-full transition-all duration-500" style="width:0%; background: linear-gradient(90deg, var(--accent), var(--accent2));"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-5 pt-4 pb-6">
+
+    <!-- ==================== TAB 1: SCANNER ==================== -->
+    <section id="tab-scanner" class="space-y-4">
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-white">⚡ Scanner Interdimensional</h2>
+            <p class="text-xs text-slate-400">Análise óptica real + dossiê procedural offline + moldura permanente!</p>
+          </div>
+          <span id="ai-status-pill" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">
+            🧠 IA: Sob Demanda
+          </span>
+        </div>
+
+        <div class="relative w-full h-44 sm:h-52 rounded-2xl bg-space/90 border border-dashed border-slate-700 flex items-center justify-center overflow-hidden mb-3">
+          <img id="scanner-preview-img" src="" alt="Preview" class="hidden w-full h-full object-contain bg-black/50" />
+          <div id="scanner-preview-placeholder" class="text-center px-4">
+            <div class="text-4xl mb-1">📸</div>
+            <p class="text-xs text-slate-300 font-semibold">Tire uma foto ou escolha da galeria</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Reconhece gatos, cães, eletrônicos, comidas, veículos, plantas e artefatos</p>
+          </div>
+          <div id="scanner-laser-overlay" class="hidden absolute inset-0 bg-black/45 backdrop-blur-[1px] z-10">
+            <div class="absolute left-0 right-0 h-1 animate-laser" style="background:var(--accent); box-shadow:0 0 18px var(--accent);"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="px-3.5 py-1.5 rounded-xl bg-space/95 border text-xs font-black uppercase" style="border-color:var(--accent); color:var(--accent);">Escaneando...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3">
+          <label class="cursor-pointer py-2.5 px-3 rounded-xl text-space font-black text-xs text-center active:scale-95 flex items-center justify-center gap-1" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            📷 Câmera
+            <input id="input-camera" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-extrabold text-xs text-center active:scale-95 flex items-center justify-center gap-1">
+            🖼️ Galeria
+            <input id="input-gallery" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btn-demo-scan" type="button" class="col-span-2 sm:col-span-1 py-2.5 px-3 rounded-xl bg-galaxy/20 border border-galaxy/50 text-purple-200 font-extrabold text-xs active:scale-95">
+            🧪 Escanear Teste (Demo)
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="input-custom-name" type="text" maxlength="60" placeholder="Nome do objeto (opcional — vazio usa IA na foto)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-space border border-slate-700 focus:outline-none text-xs text-white placeholder-slate-500" />
+          <button id="btn-run-scan" type="button" class="py-2.5 px-4 rounded-xl bg-slate-100 text-space font-black text-xs active:scale-95">
+            🔍 Escanear Agora
+          </button>
+        </div>
+
+        <div id="scanner-result-container" class="hidden mt-4">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">✨ Última Carta Descoberta</div>
+          <div id="scanner-result-card"></div>
+        </div>
+      </div>
+
+      <!-- Enciclopédia -->
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white">📚 Enciclopédia do Multiverso</h3>
+            <p class="text-xs text-slate-400"><span id="encyclopedia-count" class="font-bold" style="color:var(--accent)">0</span> cartas catalogadas</p>
+          </div>
+          <input id="search-encyclopedia" type="text" placeholder="Buscar carta..." class="w-full sm:w-44 px-3 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-white focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <select id="filter-rarity" class="px-2.5 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-slate-200">
+            <option value="Todas">Raridade: Todas</option>
+            <option value="Comum">Comum</option>
+            <option value="Incomum">Incomum</option>
+            <option value="Raro">Raro</option>
+            <option value="Épico">Épico</option>
+            <option value="Nível Cidadela">Nível Cidadela</option>
+            <option value="Mítico Ômega">Mítico Ômega</option>
+          </select>
+          <select id="filter-dim" class="px-2.5 py-1.5 rounded-xl bg-space border border-slate-700 text-xs text-slate-200">
+            <option value="Todas">Dimensão: Todas</option>
+            <option value="c137">Dimensão C-137</option>
+            <option value="cronenberg">Cronenberg</option>
+            <option value="espiga">Planeta da Espiga</option>
+            <option value="microverso">Microverso</option>
+            <option value="cidadela">Cidadela dos Ricks</option>
+            <option value="espelho9">Espelho-9</option>
+          </select>
+        </div>
+        <div id="encyclopedia-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MEESEEKS ==================== -->
+    <section id="tab-meeseeks" class="hidden space-y-4">
+      <div class="bg-panel/95 border rounded-2xl p-3 flex items-center justify-between gap-2" style="border-color: var(--accent);">
+        <div class="min-w-0">
+          <div class="text-[10px] font-black uppercase" style="color:var(--accent)">🌡️ Clima Dimensional dos Meeseeks</div>
+          <div id="meeseeks-climate-text" class="text-xs text-slate-200 font-semibold mt-0.5">Clima estável em C-137.</div>
+        </div>
+        <button id="btn-test-meeseeks-voice" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-[11px] font-bold active:scale-95 shrink-0">🗣️ Testar Voz</button>
+      </div>
+
+      <div class="bg-gradient-to-br from-sky-950/90 via-panel to-slate-900 border-2 border-meeseeks/50 rounded-2xl p-4">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-b from-sky-400 to-blue-600 border-2 border-cyan-200/70 flex items-center justify-center shrink-0">
+              <div class="w-5 h-5 rounded-full bg-white border-4 border-sky-200"></div>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white">🟦 Caixa de <span class="text-meeseeks">Meeseeks</span></h2>
+              <p class="text-xs text-slate-300">Conclua antes do Nível 3 de estresse para ganhar XP!</p>
+            </div>
+          </div>
+          <div class="px-3 py-1 rounded-xl bg-meeseeks/15 border border-meeseeks/40 text-center">
+            <div class="text-[9px] uppercase font-extrabold text-meeseeks">Satisfeitos</div>
+            <div id="meeseeks-satisfied-count" class="text-lg font-black text-white">0</div>
+          </div>
+        </div>
+
+        <form id="form-meeseeks" class="bg-space/80 border border-slate-800 rounded-2xl p-3 space-y-2.5">
+          <input id="input-task-title" type="text" required maxlength="80" placeholder="O que você precisa fazer? (ex: Estudar, Beber água...)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-meeseeks focus:outline-none text-sm text-white placeholder-slate-500" />
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-min="5" data-diff="Rápida" class="time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">⚡ Rápida (5m)</button>
+            <button type="button" data-min="15" data-diff="Normal" class="time-preset px-2.5 py-1.5 rounded-lg bg-meeseeks text-space border border-meeseeks text-xs font-black">🎯 Normal (15m)</button>
+            <button type="button" data-min="45" data-diff="Difícil" class="time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">🔥 Difícil (45m)</button>
+            <input id="input-custom-min" type="number" min="1" max="1440" placeholder="Minutos" class="w-24 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-meeseeks to-cyan-400 text-space font-black text-sm active:scale-95">
+            🔘 Invocar Sr. Meeseeks!
+          </button>
+        </form>
+      </div>
+
+      <div id="meeseeks-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 3: PORTAL MAP ==================== -->
+    <section id="tab-portal" class="hidden space-y-3">
+      <div class="bg-panel/90 border border-slate-800 rounded-2xl p-3.5 glow-accent">
+        <div class="grid grid-cols-3 gap-2 mb-2.5 text-center">
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Explorado</div>
+            <div id="map-explored-pct" class="text-sm font-black" style="color:var(--accent)">0.0%</div>
+          </div>
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Setor</div>
+            <div id="map-sector-name" class="text-xs font-black truncate" style="color:var(--accent2)">Subúrbio C-137</div>
+          </div>
+          <div class="bg-space/85 border border-slate-800 rounded-xl p-2">
+            <div class="text-[10px] uppercase text-slate-400 font-bold">Fenda Próx.</div>
+            <div id="map-nearest-dist" class="text-sm font-black text-amber-300">--m</div>
+          </div>
+        </div>
+
+        <div id="gps-status-banner" class="hidden mb-2.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-semibold"></div>
+
+        <div id="portal-map-wrapper" class="relative w-full h-[430px] sm:h-[500px] rounded-2xl overflow-hidden border-2 bg-space" style="border-color: var(--accent);">
+          <canvas id="portal-canvas" class="w-full h-full block cursor-crosshair touch-none"></canvas>
+
+          <div class="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1 pointer-events-none">
+            <div class="px-2.5 py-1.5 rounded-xl bg-space/85 backdrop-blur-md border border-slate-700 text-[11px] font-extrabold text-white flex items-center gap-1.5">
+              <span id="compass-arrow" class="inline-block text-sm transition-transform" style="color:var(--accent)">➤</span>
+              <span id="compass-label">Fenda: --m</span>
+            </div>
+            <div class="px-2 py-1 rounded-lg bg-space/80 border border-slate-800 text-[10px] font-bold text-slate-300">
+              🟢 Relíquia • 🟡 Personagem
+            </div>
+          </div>
+
+          <div class="absolute top-2.5 right-2.5 z-20 flex flex-col gap-1.5">
+            <button id="btn-toggle-fullscreen" type="button" class="px-2.5 py-1.5 rounded-xl text-space font-black text-[11px] shadow active:scale-95" style="background:var(--accent)">
+              ⛶ Tela Cheia
+            </button>
+            <div class="flex items-center justify-center gap-1 bg-space/85 border border-slate-700 rounded-xl p-1">
+              <button id="btn-zoom-out" type="button" class="w-6 h-6 rounded bg-slate-800 text-white font-black text-xs">−</button>
+              <span id="zoom-label" class="text-[10px] font-extrabold px-1" style="color:var(--accent2)">1.0x</span>
+              <button id="btn-zoom-in" type="button" class="w-6 h-6 rounded bg-slate-800 text-white font-black text-xs">+</button>
+            </div>
+            <button id="btn-radar-pulse" type="button" class="px-2.5 py-1.5 rounded-xl bg-galaxy/35 border border-galaxy/60 text-purple-100 text-[11px] font-extrabold active:scale-95">
+              📡 Pulso
+            </button>
+            <button id="btn-track-char" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500/25 border border-amber-400/70 text-amber-200 text-[11px] font-extrabold active:scale-95">
+              🌟 Rastrear Personagem
+            </button>
+          </div>
+
+          <div class="absolute bottom-2.5 left-2.5 z-20 flex rounded-xl bg-space/90 p-1 border border-slate-700">
+            <button id="btn-mode-sim" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-black text-space" style="background:var(--accent)">🎮 Simulação</button>
+            <button id="btn-mode-gps" type="button" class="px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300">📡 GPS Real</button>
+          </div>
+
+          <div id="floating-dpad" class="absolute bottom-2.5 right-2.5 z-20 grid grid-cols-3 gap-1 w-24 bg-space/80 p-1.5 rounded-2xl border border-slate-700">
+            <div></div><button type="button" data-dir="up" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▲</button><div></div>
+            <button type="button" data-dir="left" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">◀</button>
+            <button type="button" data-dir="down" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▼</button>
+            <button type="button" data-dir="right" class="dpad-btn h-7 rounded bg-slate-800 text-white text-xs">▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: GARAGEM ==================== -->
+    <section id="tab-garage" class="hidden space-y-4">
+      <div class="grid grid-cols-3 gap-1.5 bg-panel/90 p-1.5 rounded-2xl border border-slate-800">
+        <button type="button" data-gsub="fusion" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black text-space" style="background:var(--accent)">🔧 Fusão &amp; Forja</button>
+        <button type="button" data-gsub="album" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300">🏆 Relíquias (<span id="garage-relic-count">0</span>/36)</button>
+        <button type="button" data-gsub="chars" class="gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-300">👾 Personagens (<span id="garage-char-count">1</span>/20)</button>
+      </div>
+
+      <div id="garage-sub-fusion" class="space-y-4">
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent space-y-3">
+          <div>
+            <h2 class="text-base font-black text-white">⚗️ Fusão de Cartas (Invenção Absurda)</h2>
+            <p class="text-xs text-slate-400">Combine 2 cartas — a invenção ganha status turbinados até Mítico Ômega e herda a moldura permanente da dimensão atual!</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div id="fusion-slot-1" onclick="openCardPickerModal(1)" class="cursor-pointer min-h-[104px] rounded-2xl bg-space/90 border-2 border-dashed border-slate-700 p-3 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta 1</span>
+            </div>
+            <div id="fusion-slot-2" onclick="openCardPickerModal(2)" class="cursor-pointer min-h-[104px] rounded-2xl bg-space/90 border-2 border-dashed border-slate-700 p-3 flex flex-col items-center justify-center text-center">
+              <span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta 2</span>
+            </div>
+          </div>
+          <button id="btn-fuse-cards" type="button" class="w-full py-3 rounded-xl font-black text-xs sm:text-sm text-space active:scale-95 transition" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            ⚡ Fundir em Invenção Absurda!
+          </button>
+        </div>
+
+        <div class="bg-panel/90 border border-galaxy/40 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-white">🔥 Forja de Relíquias Duplicadas</h3>
+              <p class="text-xs text-slate-400">Combine 3 relíquias repetidas por uma relíquia rara + explosão de XP!</p>
+            </div>
+            <span id="forge-available-count" class="px-2.5 py-1 rounded-lg bg-galaxy/20 text-purple-200 text-xs font-black">0 extras</span>
+          </div>
+          <button id="btn-forge-relics" type="button" class="w-full py-2.5 rounded-xl bg-galaxy hover:brightness-110 text-white font-black text-xs sm:text-sm active:scale-95">
+            🔥 Forjar 3 Relíquias → Relíquia Rara + XP
+          </button>
+        </div>
+      </div>
+
+      <div id="garage-sub-album" class="hidden bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-black text-white">🏆 Álbum de Relíquias (36)</h3>
+          <span id="album-progress-text" class="text-xs font-black" style="color:var(--accent)">0 / 36 (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="album-progress-bar" class="h-full transition-all duration-500" style="width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+        </div>
+        <div id="album-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <div id="garage-sub-chars" class="hidden bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-black text-white">👾 Personagens do Multiverso (20)</h3>
+            <p class="text-xs text-slate-400">Encontre nas Fendas Douradas do Mapa e equipe 1 como Parceiro na Arena!</p>
+          </div>
+          <span id="chars-progress-text" class="text-xs font-black text-amber-300">1 / 20</span>
+        </div>
+        <div id="chars-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ARENA DA CIDADELA ==================== -->
+    <section id="tab-citadel" class="hidden space-y-4">
+      <div id="arena-lobby" class="space-y-4">
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 glow-accent space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-white">⚔️ Arena da Cidadela</h2>
+              <p class="text-xs text-slate-400">Vitórias: <strong id="arena-wins-count" style="color:var(--accent)">0</strong> • Time de 3 cartas</p>
+            </div>
+            <button id="btn-auto-deck" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white active:scale-95">⚡ Auto Time</button>
+          </div>
+
+          <div id="arena-partner-banner" class="bg-space/85 border border-slate-800 rounded-xl p-2.5 flex items-center gap-3"></div>
+          <div id="arena-deck-slots" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="bg-panel/90 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-black text-white">🎯 Escolher Oponente</h3>
+          <button id="btn-quick-battle" type="button" class="w-full py-3 rounded-xl font-black text-xs sm:text-sm text-space active:scale-95" style="background:linear-gradient(90deg,var(--accent),var(--accent2));">
+            ⚔️ Desafio Rápido da Cidadela
+          </button>
+          <div class="pt-1">
+            <div class="text-xs font-extrabold uppercase text-slate-400 mb-2">👑 Escada de 5 Chefes da Cidadela</div>
+            <div id="boss-ladder-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="arena-battle" class="hidden bg-panel/95 border-2 rounded-2xl p-4 space-y-3" style="border-color: var(--accent);">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black uppercase" style="color:var(--accent)">⚔️ Batalha na Cidadela</span>
+          <button id="btn-flee-battle" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-slate-300">🏃 Fugir</button>
+        </div>
+
+        <div id="battle-enemy-box" class="bg-space/90 border border-rose-500/40 rounded-2xl p-3 flex items-center gap-3">
+          <div id="battle-enemy-avatar" class="shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="battle-enemy-name" class="text-sm font-black text-white truncate">Oponente</span>
+              <span id="battle-enemy-hp-text" class="text-xs font-black text-rose-400">100/100</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+              <div id="battle-enemy-hp-bar" class="h-full bg-rose-500 transition-all duration-300" style="width:100%"></div>
+            </div>
+            <div id="battle-enemy-quote" class="text-[11px] text-slate-400 italic mt-1 truncate"></div>
+          </div>
+        </div>
+
+        <div id="battle-log" class="bg-space/80 border border-slate-800 rounded-xl p-2.5 h-20 overflow-y-auto text-xs text-slate-200 space-y-1"></div>
+
+        <div id="battle-player-box" class="rounded-2xl p-3 space-y-2 frame-c137">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div id="battle-player-name" class="text-sm font-black text-white truncate">Sua Carta</div>
+              <div id="battle-player-stats" class="text-[10px] text-slate-300 font-bold">ANO 50 • ENE 50</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div id="battle-player-hp-text" class="text-xs font-black" style="color:var(--accent)">100/100</div>
+              <div id="battle-player-shield-text" class="text-[10px] font-bold text-sky-300">🛡️ 0</div>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="battle-player-hp-bar" class="h-full transition-all duration-300" style="width:100%; background:var(--accent);"></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[10px] font-bold text-slate-300 mb-0.5">
+              <span>🌀 Carga de Portal (Ultimate)</span>
+              <span id="battle-charge-text" style="color:var(--accent2)">0%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div id="battle-charge-bar" class="h-full bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-act-attack" type="button" class="py-2.5 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-xs active:scale-95">⚡ Atacar</button>
+          <button id="btn-act-shield" type="button" class="py-2.5 px-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-black text-xs active:scale-95">🛡️ Escudo / Defender</button>
+          <button id="btn-act-ultimate" type="button" disabled class="py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs">🌀 Carga de Portal (0%)</button>
+          <button id="btn-act-partner" type="button" class="py-2.5 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-black text-xs active:scale-95">★ Golpe do Parceiro</button>
+          <button id="btn-act-swap" type="button" class="col-span-2 py-2 px-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-extrabold text-xs active:scale-95">🔄 Trocar Carta Ativa</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5-TAB FIXED BOTTOM NAV ==================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-space/95 backdrop-blur-md border-t border-slate-800 px-1.5 pt-1.5 safe-nav">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
+      <button type="button" data-tab="scanner" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">⚡</span><span class="text-[9px] sm:text-[10px] font-extrabold mt-0.5">1. Scanner</span>
+      </button>
+      <button type="button" data-tab="meeseeks" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🟦</span><span class="text-[9px] sm:text-[10px] font-extrabold mt-0.5">2. Meeseeks</span>
+      </button>
+      <button type="button" data-tab="portal" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🌀</span><span class="text-[9px] sm:text-[10px] font-extrabold mt-0.5">3. Mapa</span>
+      </button>
+      <button type="button" data-tab="garage" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">🔧</span><span class="text-[9px] sm:text-[10px] font-extrabold mt-0.5">4. Garagem</span>
+      </button>
+      <button type="button" data-tab="citadel" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl border border-transparent text-slate-400">
+        <span class="text-base leading-none">⚔️</span><span class="text-[9px] sm:text-[10px] font-extrabold mt-0.5">5. Arena</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODAL & TOASTS ==================== -->
+  <div id="app-modal" class="hidden fixed inset-0 z-[75] bg-black/82 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[88dvh] overflow-y-auto relative">
+      <button id="btn-close-modal" type="button" class="sticky top-0 float-right z-10 w-8 h-8 rounded-full bg-slate-800 border border-slate-600 text-white font-bold flex items-center justify-center shadow-lg">✕</button>
+      <div id="app-modal-content" class="pt-1"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed top-24 right-3 z-[85] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DIMENSIONS (6 REALITIES + THEME + PERMANENT FRAMES + DYNAMIC READINGS)
+    // =========================================================================
+    const DIMENSIONS = {
+      c137: {
+        id: 'c137', code: 'C-137', name: 'Dimensão C-137', badge: '🟢 C-137',
+        accent: '#39ff14', accent2: '#10b981', glow: 'rgba(57,255,20,0.25)',
+        bgGlow1: 'rgba(57,255,20,0.11)', bgGlow2: 'rgba(16,185,129,0.08)', fog: '16,135,55',
+        frameClass: 'frame-c137', sfxFreq: [170, 620, 260],
+        bonus: '+10% XP geral',
+        climate: 'Clima estável em C-137. Fluido de portal verde em nível ideal.',
+        meeseeksComment: 'Na C-137 tudo funciona direitinho, olhe para mim!',
+        dynamicRead: (c) => `📡 Leitura em C-137: "${c.objetoReal}" calibrado para uso padrão na garagem (+10% XP geral).`
+      },
+      cronenberg: {
+        id: 'cronenberg', code: 'CRON', name: 'Dimensão Cronenberg', badge: '🧬 Cronenberg',
+        accent: '#f59e0b', accent2: '#f43f5e', glow: 'rgba(244,63,94,0.3)',
+        bgGlow1: 'rgba(245,158,11,0.13)', bgGlow2: 'rgba(244,63,94,0.1)', fog: '165,42,42',
+        frameClass: 'frame-cronenberg', sfxFreq: [110, 310, 95],
+        bonus: '+20% Anomalia',
+        climate: 'Alerta de Mutação! Esporos cronenberg flutuando na garagem.',
+        meeseeksComment: 'Ah não! Tá tudo meio gosmento e mutante por aqui, termina logo!',
+        dynamicRead: (c) => `🧬 Índice Cronenberg: Mutação de ${Math.min(99, (c.stats?.anomalia || 50) + 18)}% em "${c.objetoReal}" (+20% Anomalia!).`
+      },
+      espiga: {
+        id: 'espiga', code: 'ESPIGA', name: 'Planeta da Espiga', badge: '🌽 Espiga',
+        accent: '#facc15', accent2: '#84cc16', glow: 'rgba(250,204,21,0.28)',
+        bgGlow1: 'rgba(250,204,21,0.12)', bgGlow2: 'rgba(132,204,22,0.09)', fog: '160,130,15',
+        frameClass: 'frame-espiga', sfxFreq: [320, 520, 440],
+        bonus: '+20% XP de tarefas',
+        climate: 'TUDO ESTÁ NA ESPIGA! Átomos, nuvens e até os botões.',
+        meeseeksComment: 'Olhe para mim! Até a minha existência está na espiga hoje!',
+        dynamicRead: (c) => `🌽 Leitura na Espiga: "${c.objetoReal} na Espiga" concede +20% XP em tarefas dos Meeseeks!`
+      },
+      microverso: {
+        id: 'microverso', code: 'MICRO', name: 'Microverso', badge: '⚡ Microverso',
+        accent: '#22d3ee', accent2: '#3b82f6', glow: 'rgba(34,211,238,0.28)',
+        bgGlow1: 'rgba(34,211,238,0.13)', bgGlow2: 'rgba(59,130,246,0.1)', fog: '14,105,155',
+        frameClass: 'frame-microverso', sfxFreq: [480, 920, 660],
+        bonus: '+20% Energia',
+        climate: 'Geradores de passos em 100%! Energia elétrica no máximo.',
+        meeseeksComment: 'Pisa nos pedais de energia enquanto faz sua tarefa!',
+        dynamicRead: (c) => `⚡ Saída Microverso: "${c.objetoReal}" gera ${(c.stats?.energia || 50) * 12} Volts (+20% Energia!).`
+      },
+      cidadela: {
+        id: 'cidadela', code: 'CIDADELA', name: 'Cidadela dos Ricks', badge: '🏛️ Cidadela',
+        accent: '#8b5cf6', accent2: '#6366f1', glow: 'rgba(139,92,246,0.3)',
+        bgGlow1: 'rgba(139,92,246,0.14)', bgGlow2: 'rgba(99,102,241,0.1)', fog: '75,55,165',
+        frameClass: 'frame-cidadela', sfxFreq: [260, 520, 780],
+        bonus: '+15% dano na Arena',
+        climate: 'Conselho da Cidadela em sessão. Patrulha de Ricks ativa.',
+        meeseeksComment: 'O Conselho dos Ricks aprovou sua tarefa! Vamos concluir logo!',
+        dynamicRead: (c) => `🏛️ Parecer da Cidadela: "${c.objetoReal}" autorizado para combate (+15% dano na Arena!).`
+      },
+      espelho9: {
+        id: 'espelho9', code: 'ESP-9', name: 'Realidade Espelho-9', badge: '🪞 Espelho-9',
+        accent: '#ec4899', accent2: '#f472b6', glow: 'rgba(236,72,153,0.3)',
+        bgGlow1: 'rgba(236,72,153,0.13)', bgGlow2: 'rgba(244,114,182,0.1)', fog: '145,30,115',
+        frameClass: 'frame-espelho9', sfxFreq: [640, 210, 720],
+        bonus: '+20% Raridade',
+        climate: 'Anomalia Espelho-9! Fendas dimensionais se multiplicando.',
+        meeseeksComment: 'Tudo está invertido no Espelho-9, mas eu ainda quero te ajudar!',
+        dynamicRead: (c) => `🪞 Sinal Espelho-9: Reflexo invertido de "${c.objetoReal}" amplia +20% de Raridade!`
+      }
+    };
+
+    // =========================================================================
+    // 2. SAFE STORAGE & AUTO-MIGRATION (v2, v3, v4, v5.x -> v5.5)
+    // =========================================================================
+    const STORAGE_KEY = 'multiverse_os_v5';
+    const DEFAULT_STATE = {
+      xp: 0,
+      sfxEnabled: true,
+      voiceEnabled: true,
+      notifEnabled: true,
+      activeTab: 'scanner',
+      dimension: 'c137',
+      scannedItems: [],
+      meeseeksTasks: [],
+      meeseeksSatisfied: 0,
+      exploredCells: [],
+      relics: {},
+      recruitedChars: { meeseeks: { recruitedAt: Date.now(), wins: 0 } },
+      equippedPartner: 'meeseeks',
+      bossesDefeated: [],
+      battlesWon: 0
+    };
+
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_STATE)); }
+
+    function inferDim(str = '') {
+      const s = String(str).toLowerCase();
+      if (s.includes('cronenberg')) return 'cronenberg';
+      if (s.includes('espiga')) return 'espiga';
+      if (s.includes('microverso')) return 'microverso';
+      if (s.includes('cidadela')) return 'cidadela';
+      if (s.includes('espelho')) return 'espelho9';
+      return 'c137';
+    }
+
+    function normalizeCards(cards) {
+      if (!Array.isArray(cards)) return [];
+      return cards.map(c => ({
+        ...c,
+        originDim: DIMENSIONS[c.originDim || c.capturedDim] ? (c.originDim || c.capturedDim) : inferDim(c.dimensao)
+      }));
+    }
+
+    function normalizeBossIds(arr) {
+      if (!Array.isArray(arr)) return [];
+      const map = {
+        boss_grom: 'boss_gromflomite',
+        boss_gromflomite: 'boss_gromflomite',
+        boss_robo: 'boss_robo',
+        boss_rick_cidadela: 'boss_rick_cidadela',
+        boss_rickprime: 'boss_rick_prime',
+        boss_rick_prime: 'boss_rick_prime',
+        boss_evilmorty: 'boss_evil_morty',
+        boss_evil_morty: 'boss_evil_morty'
+      };
+      const out = new Set();
+      arr.forEach(id => { if (map[id]) out.add(map[id]); });
+      return Array.from(out);
+    }
+
+    function loadAndMigrateState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = { ...cloneDefault(), ...JSON.parse(raw) };
+          if (!DIMENSIONS[parsed.dimension]) parsed.dimension = 'c137';
+          parsed.scannedItems = normalizeCards(parsed.scannedItems);
+          parsed.bossesDefeated = normalizeBossIds(parsed.bossesDefeated);
+          if (!parsed.recruitedChars || !parsed.recruitedChars.meeseeks) {
+            parsed.recruitedChars = { ...(parsed.recruitedChars || {}), meeseeks: { recruitedAt: Date.now(), wins: 0 } };
+          }
+          return parsed;
+        }
+        const migrated = cloneDefault();
+        const oldKeys = ['multiverse_os_v5_4', 'multiverse_os_v5_3', 'multiverse_os_v5_2', 'multiverse_os_v5_1', 'multiverse_os_v5_state', 'multiverse_os_v4', 'multiverse_os_v3', 'multiverse_os_v2', 'multiverse_os_state'];
+        let found = false;
+        oldKeys.forEach(k => {
+          try {
+            const val = localStorage.getItem(k);
+            if (!val) return;
+            const old = JSON.parse(val);
+            if (!old || typeof old !== 'object') return;
+            found = true;
+            if (typeof old.xp === 'number' && old.xp > migrated.xp) migrated.xp = old.xp;
+            const cards = old.scannedItems || old.cards || [];
+            if (Array.isArray(cards) && cards.length > migrated.scannedItems.length) migrated.scannedItems = normalizeCards(cards);
+            const tasks = old.meeseeksTasks || old.tasks || [];
+            if (Array.isArray(tasks) && tasks.length > migrated.meeseeksTasks.length) migrated.meeseeksTasks = tasks;
+            const sat = old.meeseeksSatisfied || old.satisfiedMeeseeks || 0;
+            if (sat > migrated.meeseeksSatisfied) migrated.meeseeksSatisfied = sat;
+            if (Array.isArray(old.exploredCells) && old.exploredCells.length > migrated.exploredCells.length) migrated.exploredCells = old.exploredCells;
+            if (old.relics && typeof old.relics === 'object') {
+              Object.entries(old.relics).forEach(([rk, rv]) => {
+                const cnt = typeof rv === 'number' ? rv : (rv?.count || 1);
+                migrated.relics[rk] = Math.max(migrated.relics[rk] || 0, cnt);
+              });
+            }
+            if (old.recruitedChars && typeof old.recruitedChars === 'object') migrated.recruitedChars = { ...migrated.recruitedChars, ...old.recruitedChars };
+            if (Array.isArray(old.bossesDefeated) && old.bossesDefeated.length > migrated.bossesDefeated.length) migrated.bossesDefeated = normalizeBossIds(old.bossesDefeated);
+            if (typeof old.battlesWon === 'number' && old.battlesWon > migrated.battlesWon) migrated.battlesWon = old.battlesWon;
+          } catch (e) {}
+        });
+        if (found) localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      } catch (e) {
+        return cloneDefault();
+      }
+    }
+
+    let appState = loadAndMigrateState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        try {
+          for (let i = appState.scannedItems.length - 1; i >= 0; i--) {
+            if (appState.scannedItems[i].thumb) {
+              appState.scannedItems[i].thumb = null;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              return;
+            }
+          }
+        } catch (err) {}
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 3. AUDIO (WEB AUDIO API), VOICE (TTS), TOASTS, HUD & THEME
+    // =========================================================================
+    let audioCtx = null;
+
+    function playSFX(type = 'click') {
+      if (!appState.sfxEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain); gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now); osc.stop(now + 0.07);
+        } else if (type === 'scan') {
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now); osc.frequency.linearRampToValueAtTime(900, now + 0.16);
+          gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now); osc.stop(now + 0.18);
+        } else if (type === 'portal') {
+          const freqs = getActiveDim().sfxFreq || [180, 620, 260];
+          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freqs[0], now);
+          osc.frequency.exponentialRampToValueAtTime(freqs[1], now + 0.18);
+          osc.frequency.exponentialRampToValueAtTime(freqs[2], now + 0.36);
+          gain.gain.setValueAtTime(0.09, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now); osc.stop(now + 0.38);
+        } else if (type === 'hit') {
+          osc.type = 'square'; osc.frequency.setValueAtTime(160, now); osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
+          gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (type === 'poof') {
+          osc.type = 'sine'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(1200, now + 0.22);
+          gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function speakMeeseeks(text, stressLevel = 1) {
+      if (!appState.voiceEnabled) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'pt-BR';
+        u.pitch = stressLevel === 3 ? 1.75 : stressLevel === 2 ? 1.5 : 1.35;
+        u.rate = stressLevel === 3 ? 1.25 : 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function sendToast(title, msg, tone = 'portal', icon = '🌀') {
+      if (appState.notifEnabled === false && tone !== 'danger') return;
+      try {
+        const box = document.getElementById('toast-container');
+        if (!box) return;
+        const border = tone === 'danger' ? 'border-rose-500' : tone === 'warn' ? 'border-amber-400' : tone === 'cyan' ? 'border-sky-400' : 'border-emerald-400';
+        const el = document.createElement('div');
+        el.className = `toast-enter pointer-events-auto bg-panel/95 border-l-4 ${border} border border-slate-700 rounded-xl p-2.5 shadow-xl flex items-start gap-2`;
+        el.innerHTML = `<span class="text-base leading-none mt-0.5">${icon}</span><div class="min-w-0"><div class="text-xs font-black text-white">${escapeHTML(title)}</div><div class="text-[11px] text-slate-300 leading-snug">${escapeHTML(msg)}</div></div>`;
+        box.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
+      } catch (e) {}
+    }
+
+    function getActiveDim() { return DIMENSIONS[appState.dimension] || DIMENSIONS.c137; }
+
+    function getRankName(level) {
+      if (level >= 15) return 'Rick Supremo';
+      if (level >= 9) return 'Cientista Rebelde';
+      if (level >= 4) return 'Operador de Portal';
+      return 'Estagiário da Garagem';
+    }
+
+    function addXP(amount, reason = '', source = 'general') {
+      const dim = getActiveDim();
+      let mult = 1;
+      if (dim.id === 'c137') mult = 1.1;
+      if (dim.id === 'espiga' && source === 'task') mult = 1.2;
+      const gained = Math.round(amount * mult);
+      const oldLv = Math.floor(appState.xp / 500) + 1;
+      appState.xp += gained;
+      saveState();
+      updateHUD();
+      const newLv = Math.floor(appState.xp / 500) + 1;
+      if (reason) sendToast(`+${gained} XP`, reason, 'portal', '⚡');
+      if (newLv > oldLv) {
+        playSFX('portal');
+        sendToast(`SUBIU PARA O NÍVEL ${newLv}!`, `Novo rank: ${getRankName(newLv)}`, 'warn', '🎉');
+      }
+    }
+
+    function updateHUD() {
+      const dim = getActiveDim();
+      const level = Math.floor(appState.xp / 500) + 1;
+      const curXP = appState.xp % 500;
+      const pct = Math.min(100, Math.round((curXP / 500) * 100));
+
+      document.getElementById('hud-subtitle').textContent = `${getRankName(level)} • ${dim.code}`;
+      document.getElementById('hud-dim-code').textContent = dim.code;
+      document.getElementById('hud-level').textContent = `Nível ${level}`;
+      document.getElementById('hud-xp').textContent = `${curXP} / 500 XP`;
+      document.getElementById('hud-dim-bonus').textContent = dim.bonus;
+      document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+      document.getElementById('sfx-icon').textContent = appState.sfxEnabled ? '🔊' : '🔇';
+      document.getElementById('voice-icon').textContent = appState.voiceEnabled ? '🗣️' : '🤐';
+      document.getElementById('notif-icon').textContent = appState.notifEnabled === false ? '🔕' : '🔔';
+      document.getElementById('meeseeks-climate-text').textContent = dim.climate;
+      document.getElementById('garage-relic-count').textContent = getUniqueRelicsCount();
+      document.getElementById('garage-char-count').textContent = Object.keys(appState.recruitedChars).length;
+    }
+
+    function applyDimensionTheme(withFlash = false) {
+      const dim = getActiveDim();
+      const root = document.documentElement.style;
+      root.setProperty('--accent', dim.accent);
+      root.setProperty('--accent2', dim.accent2);
+      root.setProperty('--accent-glow', dim.glow);
+      root.setProperty('--bg-glow-1', dim.bgGlow1);
+      root.setProperty('--bg-glow-2', dim.bgGlow2);
+
+      if (withFlash) {
+        playSFX('portal');
+        const ov = document.getElementById('portal-flash-overlay');
+        const cir = document.getElementById('portal-flash-circle');
+        cir.style.background = `radial-gradient(circle, #ffffff 0%, ${dim.accent} 45%, transparent 72%)`;
+        ov.classList.remove('hidden');
+        cir.classList.remove('animate-portal-flash'); void cir.offsetWidth; cir.classList.add('animate-portal-flash');
+        setTimeout(() => ov.classList.add('hidden'), 680);
+      }
+
+      updateHUD();
+      renderEncyclopedia();
+      if (appState.scannedItems[0]) {
+        const res = document.getElementById('scanner-result-card');
+        if (res && !document.getElementById('scanner-result-container').classList.contains('hidden')) {
+          res.innerHTML = renderCardHTML(appState.scannedItems[0], false);
+        }
+      }
+      renderMeeseeksList();
+      if (appState.activeTab === 'portal') drawPortalWorld();
+    }
+
+    function openDimensionModal() {
+      playSFX('click');
+      const items = Object.values(DIMENSIONS).map(d => {
+        const active = appState.dimension === d.id;
+        return `
+          <button type="button" onclick="selectDimension('${d.id}')" class="w-full text-left p-3 rounded-2xl bg-space/90 border-2 transition flex items-center justify-between gap-2 active:scale-95"
+            style="border-color: ${active ? d.accent : '#1e293b'};">
+            <div class="min-w-0">
+              <div class="text-xs font-black text-white">${d.badge} — ${d.name}</div>
+              <div class="text-[11px] font-semibold mt-0.5" style="color:${d.accent}">${d.bonus}</div>
+            </div>
+            <span class="text-xs font-black shrink-0" style="color:${d.accent}">${active ? '✓ ATIVA' : 'Abrir 🌀'}</span>
+          </button>`;
+      }).join('');
+
+      openModal(`
+        <div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-2.5">
+          <h3 class="text-base font-black text-white">🔫 Arma de Portal — Escolha a Dimensão</h3>
+          <p class="text-xs text-slate-400">Trocar de dimensão muda o tema, o bônus ativo, a névoa do mapa e a leitura das suas cartas!</p>
+          <div class="space-y-2">${items}</div>
+        </div>`);
+    }
+
+    function selectDimension(dimId) {
+      if (!DIMENSIONS[dimId]) return;
+      appState.dimension = dimId;
+      saveState();
+      closeModal();
+      applyDimensionTheme(true);
+      sendToast(`Portal para ${DIMENSIONS[dimId].name}`, DIMENSIONS[dimId].bonus, 'portal', '🌀');
+    }
+
+    // =========================================================================
+    // 4. 20 CHARACTERS (MEESEEKS-STYLE CIRCULAR SVGs) + 5 DEDICATED BOSSES
+    // =========================================================================
+    const CHARACTERS_CATALOG = [
+      { id:'meeseeks', name:'Sr. Meeseeks', rarity:'Comum', hp:100, atk:18, passive:'+15% Escudo na Arena', bonusType:'shield', bonusVal:0.15, quote:'Olhe para mim! Vamos vencer essa!' },
+      { id:'rick', name:'Rick Sanchez', rarity:'Nível Cidadela', hp:165, atk:32, passive:'+25% Ataque na Arena', bonusType:'atk', bonusVal:0.25, quote:'Wubba Lubba Dub-Dub! Sai da frente!' },
+      { id:'morty', name:'Morty Smith', rarity:'Comum', hp:105, atk:17, passive:'+15% HP do Time', bonusType:'hp', bonusVal:0.15, quote:'Ah cara, eu acho que isso é perigoso...' },
+      { id:'summer', name:'Summer Smith', rarity:'Incomum', hp:115, atk:21, passive:'+15% Ataque na Arena', bonusType:'atk', bonusVal:0.15, quote:'Relaxa, eu já sobrevivi ao apocalipse.' },
+      { id:'beth', name:'Beth Smith', rarity:'Incomum', hp:115, atk:20, passive:'+20% Escudo na Arena', bonusType:'shield', bonusVal:0.20, quote:'Eu sou cirurgiã de cavalos, consigo lidar com isso.' },
+      { id:'jerry', name:'Jerry Smith', rarity:'Comum', hp:95, atk:14, passive:'+12% Carga de Portal', bonusType:'charge', bonusVal:12, quote:'Eu só queria que alguém me ouvisse!' },
+      { id:'evilmorty', name:'Evil Morty', rarity:'Nível Cidadela', hp:175, atk:34, passive:'+22% Crítico na Arena', bonusType:'crit', bonusVal:0.22, quote:'A Curva Finita Central não me prende mais.' },
+      { id:'spacebeth', name:'Space Beth', rarity:'Épico', hp:150, atk:29, passive:'+20% Ataque na Arena', bonusType:'atk', bonusVal:0.20, quote:'Rebelde espacial pronta pro combate.' },
+      { id:'picklerick', name:'Rick Pepino', rarity:'Épico', hp:140, atk:30, passive:'+20% Crítico na Arena', bonusType:'crit', bonusVal:0.20, quote:'EU SOU O RICK PEPINO!' },
+      { id:'birdperson', name:'Pessoa-Pássaro', rarity:'Raro', hp:135, atk:25, passive:'+18% HP do Time', bonusType:'hp', bonusVal:0.18, quote:'Na cultura pássaro, isso é considerado uma boa luta.' },
+      { id:'squanchy', name:'Squanchy', rarity:'Raro', hp:130, atk:26, passive:'+18% Ataque na Arena', bonusType:'atk', bonusVal:0.18, quote:'Hora de squanchar tudo por aqui!' },
+      { id:'poopy', name:'Sr. Bunda Cagada', rarity:'Raro', hp:120, atk:22, passive:'+18% Carga de Portal', bonusType:'charge', bonusVal:18, quote:'Ooooh-weee! Que batalha incrível!' },
+      { id:'unity', name:'Unidade', rarity:'Épico', hp:150, atk:27, passive:'+20% HP do Time', bonusType:'hp', bonusVal:0.20, quote:'Nós somos uma mente coletiva invencível.' },
+      { id:'noobnoob', name:'Noob-Noob', rarity:'Comum', hp:95, atk:16, passive:'+15% Carga de Portal', bonusType:'charge', bonusVal:15, quote:'Caramba!! Esse cara entende!' },
+      { id:'jaguar', name:'Jaguar', rarity:'Nível Cidadela', hp:165, atk:33, passive:'+25% Ataque na Arena', bonusType:'atk', bonusVal:0.25, quote:'Eu não perco nenhuma batalha.' },
+      { id:'scaryterry', name:'Terry Assustador', rarity:'Raro', hp:135, atk:26, passive:'+20% Crítico na Arena', bonusType:'crit', bonusVal:0.20, quote:'Você pode correr, mas não pode se esconder!' },
+      { id:'abradolf', name:'Abradolf Lincler', rarity:'Raro', hp:135, atk:25, passive:'+18% Ataque na Arena', bonusType:'atk', bonusVal:0.18, quote:'Prepare-se para ser emancipado... da sua derrota!' },
+      { id:'snowball', name:'Snowball', rarity:'Épico', hp:145, atk:26, passive:'+22% Escudo na Arena', bonusType:'shield', bonusVal:0.22, quote:'Onde estão meus petiscos, Summer?' },
+      { id:'jessica', name:'Jessica', rarity:'Incomum', hp:115, atk:20, passive:'+18% Carga de Portal', bonusType:'charge', bonusVal:18, quote:'Eu sou uma deusa do tempo agora, Morty.' },
+      { id:'tammy', name:'Tammy', rarity:'Raro', hp:125, atk:24, passive:'+18% Crítico na Arena', bonusType:'crit', bonusVal:0.18, quote:'Agente secreta da Federação em posição.' }
+    ];
+
+    function getCharacterSVG(id, sizeClass = 'w-14 h-14') {
+      const wrap = (inner) => `<svg class="${sizeClass} shrink-0" viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+      switch (id) {
+        case 'meeseeks':
+          return wrap(`<path d="M44 19 Q48 8 52 19" stroke="#f97316" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="50" r="30" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/><circle cx="38" cy="45" r="4" fill="#070b14"/><circle cx="58" cy="45" r="4" fill="#070b14"/><path d="M36 58 Q48 68 60 58" stroke="#070b14" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+        case 'rick':
+          return wrap(`<path d="M22 44 L10 30 L26 28 L22 12 L40 20 L48 6 L56 20 L74 12 L70 28 L86 30 L74 44 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="3"/><circle cx="48" cy="52" r="27" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><path d="M33 42 L63 42" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/><circle cx="39" cy="50" r="3.5" fill="#070b14"/><circle cx="57" cy="50" r="3.5" fill="#070b14"/><path d="M39 62 Q48 60 57 62" stroke="#070b14" stroke-width="3" fill="none"/><path d="M51 62 Q54 69 51 71" stroke="#39ff14" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        case 'morty':
+          return wrap(`<circle cx="48" cy="42" r="29" fill="#92400e" stroke="#451a03" stroke-width="3.5"/><circle cx="48" cy="54" r="25" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><circle cx="39" cy="51" r="3.8" fill="#070b14"/><circle cx="57" cy="51" r="3.8" fill="#070b14"/><path d="M40 64 Q48 60 56 64" stroke="#070b14" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        case 'summer':
+          return wrap(`<circle cx="75" cy="36" r="10" fill="#f97316" stroke="#9a3412" stroke-width="3"/><circle cx="48" cy="43" r="29" fill="#f97316" stroke="#9a3412" stroke-width="3.5"/><circle cx="48" cy="54" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><circle cx="40" cy="52" r="3.5" fill="#070b14"/><circle cx="56" cy="52" r="3.5" fill="#070b14"/><path d="M40 63 Q48 67 56 63" stroke="#070b14" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        case 'beth':
+          return wrap(`<path d="M20 46 Q20 14 48 14 Q76 14 76 46 L74 72 Q48 66 22 72 Z" fill="#facc15" stroke="#a16207" stroke-width="3.5"/><circle cx="48" cy="52" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><circle cx="40" cy="50" r="3.5" fill="#070b14"/><circle cx="56" cy="50" r="3.5" fill="#070b14"/><path d="M40 61 Q48 67 56 61" stroke="#be123c" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        case 'jerry':
+          return wrap(`<path d="M22 44 Q24 18 48 18 Q72 18 74 44 Z" fill="#78350f" stroke="#451a03" stroke-width="3.5"/><circle cx="48" cy="53" r="25" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><circle cx="39" cy="50" r="3.5" fill="#070b14"/><circle cx="57" cy="50" r="3.5" fill="#070b14"/><path d="M40 63 L56 63" stroke="#070b14" stroke-width="3" stroke-linecap="round"/>`);
+        case 'evilmorty':
+          return wrap(`<circle cx="48" cy="39" r="30" fill="#78350f" stroke="#451a03" stroke-width="3.5"/><path d="M20 42 Q26 22 48 22 Q70 22 76 42" fill="#92400e"/><circle cx="48" cy="54" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><line x1="26" y1="45" x2="70" y2="54" stroke="#0f172a" stroke-width="3.5"/><circle cx="39" cy="51" r="3.8" fill="#070b14"/><circle cx="58" cy="51" r="7.5" fill="#0f172a" stroke="#facc15" stroke-width="2"/><path d="M40 64 L56 62" stroke="#070b14" stroke-width="3.2" stroke-linecap="round"/>`);
+        case 'spacebeth':
+          return wrap(`<path d="M20 46 Q20 14 48 14 Q76 14 76 46 L72 68 Q48 62 24 68 Z" fill="#eab308" stroke="#854d0e" stroke-width="3.5"/><circle cx="48" cy="52" r="24" fill="#fde68a" stroke="#b45309" stroke-width="3.5"/><path d="M28 45 L44 50" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="51" r="3.5" fill="#070b14"/><circle cx="56" cy="51" r="3.5" fill="#070b14"/><path d="M41 62 Q48 65 56 60" stroke="#070b14" stroke-width="3" fill="none"/>`);
+        case 'picklerick':
+          return wrap(`<rect x="27" y="12" width="42" height="72" rx="21" fill="#22c55e" stroke="#15803d" stroke-width="4"/><circle cx="35" cy="26" r="2.5" fill="#15803d"/><circle cx="60" cy="70" r="2.5" fill="#15803d"/><path d="M35 36 L61 36" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="44" r="3.5" fill="#070b14"/><circle cx="56" cy="44" r="3.5" fill="#070b14"/><path d="M38 58 Q48 66 58 58" stroke="#070b14" stroke-width="3.5" fill="none"/>`);
+        case 'birdperson':
+          return wrap(`<path d="M18 42 L48 14 L78 42" fill="#92400e" stroke="#451a03" stroke-width="3"/><circle cx="48" cy="52" r="26" fill="#d6d3d1" stroke="#57534e" stroke-width="3.5"/><circle cx="39" cy="48" r="3.8" fill="#070b14"/><circle cx="57" cy="48" r="3.8" fill="#070b14"/><polygon points="48,54 42,64 54,64" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>`);
+        case 'squanchy':
+          return wrap(`<polygon points="24,36 30,14 42,28" fill="#facc15" stroke="#a16207" stroke-width="3"/><polygon points="72,36 66,14 54,28" fill="#facc15" stroke="#a16207" stroke-width="3"/><circle cx="48" cy="52" r="27" fill="#fde047" stroke="#a16207" stroke-width="3.5"/><circle cx="39" cy="48" r="4" fill="#070b14"/><circle cx="57" cy="48" r="4" fill="#070b14"/><path d="M38 61 Q48 68 58 61" stroke="#070b14" stroke-width="3.5" fill="none"/>`);
+        case 'poopy':
+          return wrap(`<rect x="33" y="8" width="30" height="18" rx="3" fill="#0f172a" stroke="#475569" stroke-width="2.5"/><rect x="24" y="24" width="48" height="5" rx="2" fill="#0f172a"/><rect x="28" y="29" width="40" height="54" rx="20" fill="#fde047" stroke="#ca8a04" stroke-width="3.5"/><circle cx="41" cy="46" r="3.5" fill="#070b14"/><circle cx="55" cy="46" r="3.5" fill="#070b14"/><path d="M40 58 Q48 65 56 58" stroke="#070b14" stroke-width="3.2" fill="none"/>`);
+        case 'unity':
+          return wrap(`<circle cx="48" cy="50" r="29" fill="#c084fc" stroke="#7e22ce" stroke-width="4"/><circle cx="38" cy="46" r="4" fill="#070b14"/><circle cx="58" cy="46" r="4" fill="#070b14"/><circle cx="48" cy="34" r="3" fill="#e879f9"/><path d="M38 60 Q48 66 58 60" stroke="#070b14" stroke-width="3.5" fill="none"/>`);
+        case 'noobnoob':
+          return wrap(`<circle cx="48" cy="50" r="27" fill="#d97706" stroke="#78350f" stroke-width="4"/><circle cx="39" cy="46" r="4" fill="#070b14"/><circle cx="57" cy="46" r="4" fill="#070b14"/><path d="M38 58 Q48 66 58 58" stroke="#070b14" stroke-width="3.5" fill="none"/>`);
+        case 'jaguar':
+          return wrap(`<circle cx="48" cy="48" r="29" fill="#b45309" stroke="#451a03" stroke-width="4"/><rect x="20" y="34" width="56" height="8" rx="3" fill="#ef4444"/><circle cx="39" cy="49" r="3.5" fill="#070b14"/><circle cx="57" cy="49" r="3.5" fill="#070b14"/><path d="M40 61 L56 61" stroke="#070b14" stroke-width="3.5"/>`);
+        case 'scaryterry':
+          return wrap(`<ellipse cx="48" cy="24" rx="30" ry="7" fill="#78350f" stroke="#451a03" stroke-width="3"/><rect x="30" y="10" width="36" height="15" rx="4" fill="#78350f" stroke="#451a03" stroke-width="3"/><circle cx="48" cy="53" r="25" fill="#f87171" stroke="#991b1b" stroke-width="3.5"/><circle cx="39" cy="49" r="3.5" fill="#070b14"/><circle cx="57" cy="49" r="3.5" fill="#070b14"/><path d="M37 61 L42 66 L48 61 L54 66 L59 61" stroke="#070b14" stroke-width="3" fill="none"/>`);
+        case 'abradolf':
+          return wrap(`<rect x="30" y="6" width="36" height="22" rx="3" fill="#1e293b" stroke="#64748b" stroke-width="2"/><rect x="20" y="26" width="56" height="5" rx="2" fill="#1e293b"/><circle cx="48" cy="54" r="25" fill="#fde68a" stroke="#78350f" stroke-width="3.5"/><circle cx="39" cy="49" r="3.5" fill="#070b14"/><circle cx="57" cy="49" r="3.5" fill="#070b14"/><rect x="43" y="56" width="10" height="4" rx="1" fill="#070b14"/><path d="M32 63 Q48 76 64 63" stroke="#1e293b" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+        case 'snowball':
+          return wrap(`<circle cx="48" cy="52" r="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="3.5"/><path d="M22 44 Q48 16 74 44" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="24" r="6" fill="#22d3ee" stroke="#0284c7" stroke-width="2"/><circle cx="38" cy="50" r="4" fill="#070b14"/><circle cx="58" cy="50" r="4" fill="#070b14"/><ellipse cx="48" cy="56" rx="4" ry="3" fill="#0f172a"/><path d="M40 64 Q48 69 56 64" stroke="#070b14" stroke-width="3" fill="none"/>`);
+        case 'jessica':
+          return wrap(`<circle cx="48" cy="46" r="31" fill="#ea580c" stroke="#9a3412" stroke-width="3.5"/><circle cx="48" cy="52" r="23" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/><circle cx="40" cy="50" r="3.5" fill="#070b14"/><circle cx="56" cy="50" r="3.5" fill="#070b14"/><path d="M41 61 Q48 67 55 61" stroke="#e11d48" stroke-width="3" fill="none" stroke-linecap="round"/>`);
+        case 'tammy':
+          return wrap(`<circle cx="48" cy="45" r="30" fill="#78350f" stroke="#451a03" stroke-width="3.5"/><circle cx="48" cy="53" r="23" fill="#fde68a" stroke="#b45309" stroke-width="3"/><circle cx="40" cy="50" r="3.5" fill="#070b14"/><circle cx="56" cy="50" r="3.5" fill="#070b14"/><path d="M40 61 Q48 65 56 61" stroke="#be123c" stroke-width="3" fill="none"/>`);
+
+        // ===== 5 DEDICATED BOSS PORTRAITS =====
+        case 'boss_gromflomite':
+          return wrap(`
+            <path d="M34 24 Q24 8 18 14" stroke="#84cc16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M62 24 Q72 8 78 14" stroke="#84cc16" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <circle cx="18" cy="14" r="3" fill="#bef264"/><circle cx="78" cy="14" r="3" fill="#bef264"/>
+            <ellipse cx="48" cy="52" rx="28" ry="30" fill="#4d7c0f" stroke="#bef264" stroke-width="3.5"/>
+            <ellipse cx="36" cy="46" rx="9" ry="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <ellipse cx="60" cy="46" rx="9" ry="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+            <circle cx="34" cy="43" r="2.5" fill="#7dd3fc"/><circle cx="58" cy="43" r="2.5" fill="#7dd3fc"/>
+            <path d="M38 66 L44 62 L48 68 L52 62 L58 66" stroke="#bef264" stroke-width="3" fill="none" stroke-linecap="round"/>
+          `);
+        case 'boss_robo':
+          return wrap(`
+            <line x1="48" y1="8" x2="48" y2="22" stroke="#94a3b8" stroke-width="4"/>
+            <circle cx="48" cy="8" r="4" fill="#ef4444"/>
+            <rect x="20" y="22" width="56" height="54" rx="14" fill="#334155" stroke="#cbd5e1" stroke-width="3.5"/>
+            <rect x="28" y="36" width="40" height="14" rx="6" fill="#090d16" stroke="#ef4444" stroke-width="2.5"/>
+            <rect x="34" y="40" width="28" height="6" rx="3" fill="#ef4444"/>
+            <line x1="34" y1="62" x2="62" y2="62" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+            <line x1="38" y1="68" x2="58" y2="68" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+          `);
+        case 'boss_rick_cidadela':
+          return wrap(`
+            <path d="M22 42 L10 28 L26 26 L22 10 L40 18 L48 5 L56 18 L74 10 L70 26 L86 28 L74 42 Z" fill="#7dd3fc" stroke="#1d4ed8" stroke-width="3"/>
+            <path d="M22 86 L34 68 L62 68 L74 86 Z" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
+            <circle cx="48" cy="78" r="4" fill="#facc15"/>
+            <circle cx="48" cy="50" r="24" fill="#fde68a" stroke="#92400e" stroke-width="3.5"/>
+            <path d="M34 41 L62 41" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="40" cy="49" r="3.5" fill="#070b14"/><circle cx="56" cy="49" r="3.5" fill="#070b14"/>
+            <path d="M40 60 L56 60" stroke="#070b14" stroke-width="3" stroke-linecap="round"/>
+          `);
+        case 'boss_rick_prime':
+          return wrap(`
+            <circle cx="48" cy="48" r="44" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="48" cy="48" r="39" fill="none" stroke="#39ff14" stroke-width="1.8" opacity="0.7"/>
+            <path d="M20 44 L8 26 L26 24 L20 8 L40 18 L48 4 L56 18 L76 8 L70 24 L88 26 L76 44 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+            <path d="M20 88 L32 68 L64 68 L76 88 Z" fill="#0f172a" stroke="#39ff14" stroke-width="2.5"/>
+            <circle cx="48" cy="50" r="24" fill="#e2e8f0" stroke="#0f172a" stroke-width="3.5"/>
+            <path d="M33 40 L63 40" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="39" cy="48" r="3.5" fill="#ef4444"/><circle cx="57" cy="48" r="3.5" fill="#070b14"/>
+            <path d="M39 60 Q48 56 57 60" stroke="#070b14" stroke-width="3.2" fill="none"/>
+          `);
+        case 'boss_evil_morty':
+          return wrap(`
+            <circle cx="48" cy="48" r="45" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <circle cx="48" cy="48" r="40" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.75"/>
+            <path d="M18 88 L30 68 L66 68 L78 88 Z" fill="#1e293b" stroke="#facc15" stroke-width="2.5"/>
+            <polygon points="48,68 43,82 48,88 53,82" fill="#ef4444"/>
+            <circle cx="48" cy="36" r="29" fill="#78350f" stroke="#451a03" stroke-width="3.5"/>
+            <path d="M20 40 Q26 16 48 16 Q70 16 76 40 Q62 28 48 30 Q34 28 20 40 Z" fill="#92400e"/>
+            <circle cx="48" cy="51" r="23" fill="#fde68a" stroke="#b45309" stroke-width="3"/>
+            <line x1="27" y1="43" x2="69" y2="52" stroke="#0f172a" stroke-width="3.5"/>
+            <circle cx="39" cy="49" r="3.5" fill="#070b14"/>
+            <circle cx="57" cy="49" r="7.5" fill="#0f172a" stroke="#facc15" stroke-width="2"/>
+            <path d="M40 61 L56 59" stroke="#070b14" stroke-width="3.2" stroke-linecap="round"/>
+          `);
+        default:
+          return wrap(`<circle cx="48" cy="48" r="28" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/><circle cx="38" cy="44" r="4" fill="#070b14"/><circle cx="58" cy="44" r="4" fill="#070b14"/><path d="M38 58 Q48 66 58 58" stroke="#070b14" stroke-width="3.5" fill="none"/>`);
+      }
+    }
+
+    // =========================================================================
+    // 5. 36 RELICS CATALOG
+    // =========================================================================
+    const RELICS_CATALOG = [
+      { id:'plumbus', name:'Plumbus', icon:'🧽', rarity:'Comum' },
+      { id:'szechuan', name:'Molho Szechuan', icon:'🥡', rarity:'Nível Cidadela' },
+      { id:'death_crystal', name:'Cristal da Morte', icon:'🔮', rarity:'Épico' },
+      { id:'mega_seed', name:'Semente Mega', icon:'🌰', rarity:'Raro' },
+      { id:'micro_battery', name:'Bateria Microverso', icon:'🔋', rarity:'Épico' },
+      { id:'butter_bot', name:'Manteiga-Bot', icon:'🤖', rarity:'Raro' },
+      { id:'inter_goggles', name:'Óculos Interdimensionais', icon:'🥽', rarity:'Épico' },
+      { id:'portal_gun', name:'Arma de Portal', icon:'🔫', rarity:'Nível Cidadela' },
+      { id:'meeseeks_box', name:'Caixa de Meeseeks', icon:'🟦', rarity:'Raro' },
+      { id:'portal_fluid', name:'Fluido de Portal', icon:'🧪', rarity:'Incomum' },
+      { id:'kalaxian', name:'Cristal Kalaxiano', icon:'💎', rarity:'Épico' },
+      { id:'fleeb_juice', name:'Suco de Fleeb', icon:'🧴', rarity:'Comum' },
+      { id:'schmeckles', name:'25 Schmeckles', icon:'🪙', rarity:'Comum' },
+      { id:'flurbo', name:'Moeda Flurbo', icon:'🥇', rarity:'Incomum' },
+      { id:'pickle_serum', name:'Soro Anti-Pepino', icon:'💉', rarity:'Raro' },
+      { id:'neutrino_bomb', name:'Bomba de Neutrinos', icon:'💣', rarity:'Épico' },
+      { id:'shrink_ray', name:'Raio Encolhedor', icon:'🔦', rarity:'Raro' },
+      { id:'memory_vial', name:'Frasco de Memória', icon:'🧫', rarity:'Incomum' },
+      { id:'cronenberg_potion', name:'Poção Cronenberg', icon:'⚗️', rarity:'Raro' },
+      { id:'cob_planet', name:'Espiga Cósmica', icon:'🌽', rarity:'Incomum' },
+      { id:'eye_holes', name:'Cereal Eyeholes', icon:'🥣', rarity:'Incomum' },
+      { id:'simple_ricks', name:'Wafer Simple Rick', icon:'🧇', rarity:'Raro' },
+      { id:'concentrated_dm', name:'Matéria Escura', icon:'🌑', rarity:'Nível Cidadela' },
+      { id:'love_potion', name:'Poção do Amor #9', icon:'💘', rarity:'Comum' },
+      { id:'time_collar', name:'Colar Temporal', icon:'⏱️', rarity:'Épico' },
+      { id:'space_cruiser', name:'Mini Nave da Garagem', icon:'🛸', rarity:'Nível Cidadela' },
+      { id:'roy_cartridge', name:'Cartucho Roy 2', icon:'🕹️', rarity:'Raro' },
+      { id:'story_train', name:'Trem da História', icon:'🚂', rarity:'Épico' },
+      { id:'purge_suit', name:'Armadura do Expurgo', icon:'🦾', rarity:'Épico' },
+      { id:'morty_ticket', name:'Cupom Aventura Grátis', icon:'🎟️', rarity:'Comum' },
+      { id:'c137_badge', name:'Insígnia C-137', icon:'🛡️', rarity:'Incomum' },
+      { id:'citadel_key', name:'Chave da Cidadela', icon:'🗝️', rarity:'Raro' },
+      { id:'grom_blaster', name:'Blaster Gromflomite', icon:'⚡', rarity:'Incomum' },
+      { id:'evil_patch', name:'Tapa-Olho Eletrônico', icon:'🏴‍☠️', rarity:'Nível Cidadela' },
+      { id:'schwifty_mic', name:'Microfone Schwifty', icon:'🎤', rarity:'Raro' },
+      { id:'omega_blueprint', name:'Projeto Arma Ômega', icon:'📜', rarity:'Nível Cidadela' }
+    ];
+
+    function getUniqueRelicsCount() {
+      return RELICS_CATALOG.filter(r => (appState.relics[r.id] || 0) > 0).length;
+    }
+
+    function addRelic(relicId) {
+      const r = RELICS_CATALOG.find(x => x.id === relicId) || RELICS_CATALOG[0];
+      appState.relics[r.id] = (appState.relics[r.id] || 0) + 1;
+      saveState();
+      updateHUD();
+      return r;
+    }
+
+    // =========================================================================
+    // 6. SCANNER — REAL OPTICAL ANALYSIS + PROCEDURAL LORE + ASYNC MOBILENET
+    // =========================================================================
+    let mobilenetModel = null;
+    let mobilenetLoading = false;
+    let currentImageDataURL = null;
+
+    const RARITY_STYLES = {
+      'Comum': 'bg-slate-800 text-slate-300 border-slate-600',
+      'Incomum': 'bg-emerald-950 text-emerald-300 border-emerald-500/50',
+      'Raro': 'bg-sky-950 text-sky-300 border-sky-500/50',
+      'Épico': 'bg-purple-950 text-purple-300 border-purple-500/50',
+      'Nível Cidadela': 'bg-amber-950 text-amber-300 border-amber-400/70',
+      'Mítico Ômega': 'bg-rose-950 text-rose-300 border-rose-400/80'
+    };
+
+    const PT_MAP = [
+      { keys:['cat','kitten','tabby','siamese','persian','egyptian','lynx'], pt:'Gato', cat:'gato' },
+      { keys:['dog','puppy','retriever','terrier','poodle','beagle','husky','pug','chihuahua','shepherd'], pt:'Cachorro', cat:'cachorro' },
+      { keys:['laptop','computer','keyboard','mouse','monitor','screen','phone','cellular','ipod','controller','tv','remote','headphone'], pt:'Dispositivo Eletrônico', cat:'eletronico' },
+      { keys:['pizza','burger','sandwich','coffee','mug','cup','bottle','banana','apple','orange','cake','ice cream','plate','bowl','food','bread'], pt:'Alimento / Bebida', cat:'comida' },
+      { keys:['car','cab','truck','bus','bicycle','motorcycle','scooter','wheel','racer','jeep','van'], pt:'Veículo Terrestre', cat:'veiculo' },
+      { keys:['plant','flower','pot','tree','leaf','cactus','succulent'], pt:'Espécime Botânico', cat:'artefato' }
+    ];
+
+    const LORE_BANKS = {
+      gato: {
+        codenames: ['Soberano Felino Quântico', 'Lorde da Gravidade Ronronante', 'Agente Secreto do Sindicato dos Bigodes', 'Imperador do Arquipélago Miaunético', 'Observador Interdimensional de Pelúcia'],
+        backstories: [
+          'governam secretamente um arquipélago interdimensional usando leis baseadas em quem derruba mais copos da mesa',
+          'comandam um cartel clandestino de portais que cobra pedágio em sachê premium e caixas de papelão vazias',
+          'já destituíram três Conselhos da Cidadela apenas encarando os Ricks em silêncio absoluto por 40 minutos',
+          'mantêm uma república parlamentarista escondida atrás do sofá onde humanos são registrados como mordomos temporários'
+        ],
+        tech: [
+          'possui um estabilizador gravitacional ilegal embutido na espinha que garante aterrissagem perfeita em 11 dimensões',
+          'emite ondas de ronronar em frequência subatômica capazes de hipnotizar guardas da Federação Galáctica',
+          'carrega micro-portais retráteis nas patas que explicam como aparece na cozinha 0,2 segundos após abrir a geladeira',
+          'tem visão infravermelha calibrada para detectar fantasmas quânticos e pontos vermelhos de laser'
+        ],
+        footnotes: [
+          'Nota do Rick: "Não faça perguntas ao gato, Morty. Só dê o petisco e saia devagar."',
+          'Parecer da Cidadela: Classificado como ameaça fofa Nível Ômega. Proibido contrariar.',
+          'Registro C-137: Tentamos confiscar o estabilizador gravitacional, mas ele nos olhou com desprezo e desistimos.'
+        ]
+      },
+      cachorro: {
+        codenames: ['Comandante Snowball Alpha', 'Guardião Hiper-Leal do Setor 9', 'Batedor Canino da Garagem', 'Paladino do Ossinho Quântico'],
+        backstories: [
+          'fundaram uma colônia filosófica avançada onde o PIB inteiro é medido em bolinhas arremessadas e passeios no parque',
+          'mantêm um tratado de paz intergaláctico que só entra em crise quando alguém finge jogar a bolinha e esconde atrás das costas',
+          'operam uma rede de vigilância acústica capaz de detectar o barulho de um pacote de biscoito a 4 anos-luz'
+        ],
+        tech: [
+          'equipa um radar olfativo de partículas capaz de rastrear portais abertos há até três semanas',
+          'gera energia cinética limpa no abanar da cauda suficiente para carregar a bateria de um Microverso inteiro',
+          'possui tradutor neural embutido esperando apenas o capacete certo para perguntar onde estão seus petiscos'
+        ],
+        footnotes: [
+          'Nota do Rick: "Muito mais confiável que o Jerry. Dê um biscoito imediatamente."',
+          'Parecer da Cidadela: Lealdade medida em 140%. Risco zero de traição, risco alto de lambida.'
+        ]
+      },
+      eletronico: {
+        codenames: ['Terminal Clandestino de Portais', 'Processador de Matéria Escura', 'Console Hackeado da Cidadela', 'Transmissor Interdimensional'],
+        backstories: [
+          'foi contrabandeado de uma fábrica da Cidadela onde Ricks estagiários tentavam rodar jogos proibidos em 8K',
+          'serviu de servidor principal para a TV Interdimensional antes de cair acidentalmente nesta realidade',
+          'é usado por rebeldes espaciais para interceptar comunicados burocráticos da Federação Galáctica'
+        ],
+        tech: [
+          'esconde um micro-reator de plutônio refrigerado a ventoinha silenciosa dentro da carcaça',
+          'transmite sinais em banda quântica toda vez que a bateria chega em 15% para pedir socorro ao multiverso',
+          'contém um chip de IA sarcástica que julga silenciosamente as abas abertas do operador'
+        ],
+        footnotes: [
+          'Nota do Rick: "Não atualize o firmware disso ou vai abrir um portal no meio da sala."',
+          'Parecer da Cidadela: Tecnologia perigosamente útil. Mantida sob observação.'
+        ]
+      },
+      comida: {
+        codenames: ['Combustível Biológico Raro', 'Iguaria Proibida do Setor C-137', 'Elixir Calórico Interdimensional', 'Ração de Elite da Garagem'],
+        backstories: [
+          'causou uma guerra comercial de três séculos entre o Planeta da Espiga e os restaurantes da Cidadela',
+          'é trocado no mercado paralelo por até 80 Schmeckles a porção em realidades onde só existe sopa cinza',
+          'foi eleito o prato oficial dos juízes Cromulons após um show espacial muito bom'
+        ],
+        tech: [
+          'libera nanopartículas de dopamina instantânea que restauram +40% de foco para tarefas dos Meeseeks',
+          'mantém temperatura termodinamicamente impossível graças a um campo de estase culinário',
+          'contém traços moleculares de Molho Szechuan detectáveis apenas por sensores de alta precisão'
+        ],
+        footnotes: [
+          'Nota do Rick: "Come logo antes que um Meeseeks tente comer por você."',
+          'Parecer da Cidadela: Aprovado pelo departamento de gastronomia quântica.'
+        ]
+      },
+      veiculo: {
+        codenames: ['Cruzador Terrestre Disfarçado', 'Nave de Garagem Camuflada', 'Interceptor de Asfalto C-137', 'Cápsula de Fuga Interplanar'],
+        backstories: [
+          'pertenceu a um contrabandista de Sementes Mega que precisou disfarçar sua nave para não pagar pedágio espacial',
+          'venceu o Rally ilegal do Cinturão de Asteroides usando apenas sucata de garagem e fita isolante',
+          'é listado nos arquivos da Federação Galáctica como veículo de fuga favorito de cientistas suspeitos'
+        ],
+        tech: [
+          'esconde propulsores de dobra espacial desativados sob o chassi esperando o comando de voz secreto',
+          'possui piloto automático com protocolo de defesa "Proteger o Summer" em modo de espera',
+          'usa uma mini-bateria de Microverso acoplada ao alternador para nunca ficar sem partida'
+        ],
+        footnotes: [
+          'Nota do Rick: "Rodas são meio primitivas, mas dá pro gasto nessa dimensão."',
+          'Parecer da Cidadela: Inspeção veicular reprovada por excesso de radiação de portal.'
+        ]
+      },
+      artefato: {
+        codenames: ['Artefato Anômalo Não-Identificado', 'Relíquia Doméstica Transdimensional', 'Dispositivo Disfarçado de Objeto Comum', 'Singularidade Portátil'],
+        backstories: [
+          'é venerado como símbolo de poder absoluto em uma dimensão vizinha onde todo mundo só usa Plumbus',
+          'foi esquecido nesta realidade durante uma festa interdimensional que saiu completamente do controle',
+          'consta no inventário secreto do Conselho dos Ricks como peça-chave para calibrar portais instáveis'
+        ],
+        tech: [
+          'emite radiação taquiônica de baixa intensidade toda vez que ninguém está olhando diretamente para ele',
+          'funciona como âncora gravitacional passiva que impede a sala de deslizar para a Realidade Espelho-9',
+          'armazena memórias quânticas de objetos parecidos em outras 42 dimensões paralelas'
+        ],
+        footnotes: [
+          'Nota do Rick: "Guarda isso na Garagem, pode servir pra fundir com outra coisa depois."',
+          'Parecer da Cidadela: Anomalia catalogada com sucesso no arquivo central.'
+        ]
+      }
+    };
+
+    function pickRand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function detectCategory(name = '') {
+      const s = String(name).toLowerCase();
+      if (/gato|gata|felin|miau|cat|kitten/.test(s)) return 'gato';
+      if (/cachorro|cão|cao|dog|pet|puppy/.test(s)) return 'cachorro';
+      if (/celul|phone|pc|note|comput|teclad|mouse|tv|monit|fone|controle|eletr/.test(s)) return 'eletronico';
+      if (/pizza|café|cafe|bolo|fruta|lanche|comida|bebida|copo|caneca|alimento|água|agua/.test(s)) return 'comida';
+      if (/carro|moto|bike|bicicl|ônibus|onibus|caminh|veíc|veic/.test(s)) return 'veiculo';
+      return 'artefato';
+    }
+
+    function analyzeImageOptics(imgEl) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, 64, 64);
+        const data = ctx.getImageData(0, 0, 64, 64).data;
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          r += data[i]; g += data[i + 1]; b += data[i + 2]; count++;
+        }
+        r = Math.round(r / count); g = Math.round(g / count); b = Math.round(b / count);
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const lum = Math.round((0.299 * r + 0.587 * g + 0.114 * b) / 2.55);
+        const sat = max === 0 ? 0 : Math.round(((max - min) / max) * 100);
+
+        let colorName = 'Neutro Espacial';
+        if (lum < 22) colorName = 'Sombra Cósmica';
+        else if (lum > 82 && sat < 22) colorName = 'Branco Estelar';
+        else if (sat < 18) colorName = 'Cinza Metálico';
+        else if (r >= g && r >= b) colorName = g > 140 ? 'Dourado / Âmbar' : 'Rubro / Terracota';
+        else if (g >= r && g >= b) colorName = 'Verde Portal';
+        else colorName = r > 130 ? 'Violeta Quântico' : 'Azul Nebulosa';
+
+        const lightLabel = lum < 35 ? 'Baixa luminosidade (modo furtivo)' : lum > 70 ? 'Alta luminosidade (exposição solar)' : 'Iluminação equilibrada';
+        return {
+          colorName, lum, sat,
+          summary: `Cor dominante: ${colorName} • Brilho ${lum}% (${lightLabel}) • Saturação ${sat}%`
+        };
+      } catch (e) {
+        return { colorName: 'Espectro Quântico', lum: 55, sat: 48, summary: 'Cor dominante: Espectro Quântico • Brilho 55% • Saturação 48%' };
+      }
+    }
+
+    function generateProceduralLore(objetoReal, category, optics) {
+      const bank = LORE_BANKS[category] || LORE_BANKS.artefato;
+      const codename = pickRand(bank.codenames);
+      const story = pickRand(bank.backstories);
+      const tech = pickRand(bank.tech);
+      const foot = pickRand(bank.footnotes);
+      const optHint = optics ? `Sua assinatura cromática em ${optics.colorName.toLowerCase()} (brilho ${optics.lum}%) indica camuflagem ativa.` : '';
+      return {
+        codename,
+        lore: `Espécime "${objetoReal}" identificado como ${codename}: relatórios apontam que ${story}. Além disso, ${tech}. ${optHint} ${foot}`.trim()
+      };
+    }
+
+    function loadMobileNetAsync() {
+      if (mobilenetModel || mobilenetLoading) return;
+      mobilenetLoading = true;
+      const pill = document.getElementById('ai-status-pill');
+      if (pill) pill.textContent = '🧠 IA: Carregando...';
+      const s1 = document.createElement('script');
+      s1.src = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js';
+      s1.async = true;
+      s1.onload = () => {
+        const s2 = document.createElement('script');
+        s2.src = 'https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js';
+        s2.async = true;
+        s2.onload = async () => {
+          try {
+            if (window.mobilenet) {
+              mobilenetModel = await window.mobilenet.load({ version: 2, alpha: 0.5 });
+              if (pill) pill.textContent = '🧠 IA: Online ✓';
+            }
+          } catch (e) {
+            if (pill) pill.textContent = '🧠 IA: Modo Offline';
+          }
+          mobilenetLoading = false;
+        };
+        s2.onerror = () => { mobilenetLoading = false; if (pill) pill.textContent = '🧠 IA: Modo Offline'; };
+        document.head.appendChild(s2);
+      };
+      s1.onerror = () => { mobilenetLoading = false; if (pill) pill.textContent = '🧠 IA: Modo Offline'; };
+      document.head.appendChild(s1);
+    }
+
+    async function classifyImageWithAI(imgEl) {
+      try {
+        if (!mobilenetModel) return null;
+        const preds = await mobilenetModel.classify(imgEl);
+        if (!preds || !preds.length) return null;
+        const raw = preds[0].className.toLowerCase();
+        for (const item of PT_MAP) {
+          if (item.keys.some(k => raw.includes(k))) return { name: item.pt, cat: item.cat };
+        }
+        const firstWord = preds[0].className.split(',')[0].trim();
+        return { name: firstWord.charAt(0).toUpperCase() + firstWord.slice(1), cat: detectCategory(firstWord) };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function createThumbnailDataURL(imgEl) {
+      try {
+        const c = document.createElement('canvas');
+        const maxW = 320;
+        const ratio = Math.min(1, maxW / (imgEl.naturalWidth || 320));
+        c.width = Math.max(80, Math.round((imgEl.naturalWidth || 320) * ratio));
+        c.height = Math.max(60, Math.round((imgEl.naturalHeight || 220) * ratio));
+        c.getContext('2d').drawImage(imgEl, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.65);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function rollRarity(dimId) {
+      const r = Math.random() * 100 + (dimId === 'espelho9' ? 14 : 0);
+      if (r >= 94) return { name: 'Nível Cidadela', xp: 240, base: 82 };
+      if (r >= 80) return { name: 'Épico', xp: 170, base: 68 };
+      if (r >= 58) return { name: 'Raro', xp: 120, base: 56 };
+      if (r >= 32) return { name: 'Incomum', xp: 85, base: 44 };
+      return { name: 'Comum', xp: 60, base: 34 };
+    }
+
+    async function runScan(isDemo = false) {
+      const overlay = document.getElementById('scanner-laser-overlay');
+      const imgEl = document.getElementById('scanner-preview-img');
+      const customName = document.getElementById('input-custom-name').value.trim();
+      overlay.classList.remove('hidden');
+      playSFX('scan');
+
+      let objetoReal = customName;
+      let category = detectCategory(customName);
+      let optics = null;
+      let thumb = null;
+
+      if (isDemo) {
+        const demos = [
+          { name: 'Gato Equilibrista', cat: 'gato', optics: { colorName: 'Dourado / Âmbar', lum: 62, sat: 54, summary: 'Cor dominante: Dourado / Âmbar • Brilho 62% (Iluminação equilibrada) • Saturação 54%' } },
+          { name: 'Notebook da Garagem', cat: 'eletronico', optics: { colorName: 'Cinza Metálico', lum: 44, sat: 14, summary: 'Cor dominante: Cinza Metálico • Brilho 44% (Iluminação equilibrada) • Saturação 14%' } },
+          { name: 'Pizza Quântica', cat: 'comida', optics: { colorName: 'Rubro / Terracota', lum: 68, sat: 72, summary: 'Cor dominante: Rubro / Terracota • Brilho 68% (Iluminação equilibrada) • Saturação 72%' } },
+          { name: 'Cachorro Vigilante', cat: 'cachorro', optics: { colorName: 'Dourado / Âmbar', lum: 58, sat: 46, summary: 'Cor dominante: Dourado / Âmbar • Brilho 58% (Iluminação equilibrada) • Saturação 46%' } }
+        ];
+        const d = pickRand(demos);
+        objetoReal = customName || d.name;
+        category = customName ? detectCategory(customName) : d.cat;
+        optics = d.optics;
+      } else if (currentImageDataURL && imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+        optics = analyzeImageOptics(imgEl);
+        thumb = createThumbnailDataURL(imgEl);
+        if (!objetoReal) {
+          const ai = await classifyImageWithAI(imgEl);
+          if (ai) { objetoReal = ai.name; category = ai.cat; }
+          else { objetoReal = 'Artefato Fotografado'; category = 'artefato'; }
+        }
+      } else if (!objetoReal) {
+        objetoReal = 'Objeto Anômalo';
+        category = 'artefato';
+        optics = { colorName: 'Neutro Espacial', lum: 50, sat: 30, summary: 'Cor dominante: Neutro Espacial • Brilho 50% • Saturação 30%' };
+      }
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        const dim = getActiveDim();
+        const rar = rollRarity(dim.id);
+        const loreData = generateProceduralLore(objetoReal, category, optics);
+        const randStat = (b) => Math.min(99, Math.max(18, b + Math.floor(Math.random() * 24 - 8)));
+
+        let anomalia = randStat(rar.base);
+        let energia = randStat(rar.base);
+        let raridade = randStat(rar.base);
+        if (dim.id === 'cronenberg') anomalia = Math.min(99, Math.round(anomalia * 1.2));
+        if (dim.id === 'microverso') energia = Math.min(99, Math.round(energia * 1.2));
+        if (dim.id === 'espelho9') raridade = Math.min(99, Math.round(raridade * 1.2));
+
+        const card = {
+          id: 'card_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          objetoReal,
+          category,
+          titulo: loreData.codename,
+          lore: loreData.lore,
+          opticsSummary: optics ? optics.summary : null,
+          opticsObj: optics,
+          raridade: rar.name,
+          xp: rar.xp,
+          originDim: dim.id,
+          stats: { anomalia, energia, raridade },
+          thumb,
+          createdAt: Date.now()
+        };
+
+        appState.scannedItems.unshift(card);
+        saveState();
+        document.getElementById('input-custom-name').value = '';
+        document.getElementById('scanner-result-container').classList.remove('hidden');
+        document.getElementById('scanner-result-card').innerHTML = renderCardHTML(card, false);
+        renderEncyclopedia();
+        addXP(card.xp, `Carta catalogada: ${card.objetoReal}`, 'scan');
+        playSFX('portal');
+      }, 650);
+    }
+
+    function rerollCardLore(cardId) {
+      const card = appState.scannedItems.find(c => c.id === cardId);
+      if (!card) return;
+      playSFX('click');
+      const cat = card.category || detectCategory(card.objetoReal);
+      const loreData = generateProceduralLore(card.objetoReal, cat, card.opticsObj);
+      card.titulo = loreData.codename;
+      card.lore = loreData.lore;
+      saveState();
+      if (appState.scannedItems[0]?.id === cardId && !document.getElementById('scanner-result-container').classList.contains('hidden')) {
+        document.getElementById('scanner-result-card').innerHTML = renderCardHTML(card, false);
+      }
+      renderEncyclopedia();
+      sendToast('Dossiê Recalibrado!', 'Nova teoria interdimensional gerada.', 'cyan', '🎲');
+    }
+
+    function openRenameCardModal(cardId) {
+      const card = appState.scannedItems.find(c => c.id === cardId);
+      if (!card) return;
+      playSFX('click');
+      openModal(`
+        <div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-3">
+          <h3 class="text-base font-black text-white">✏️ Renomear Carta</h3>
+          <input id="rename-card-input" type="text" maxlength="50" value="${escapeHTML(card.objetoReal)}" class="w-full px-3 py-2 rounded-xl bg-space border border-slate-700 text-sm text-white" />
+          <button type="button" onclick="confirmRenameCard('${card.id}')" class="w-full py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">Salvar Nome</button>
+        </div>`);
+    }
+
+    function confirmRenameCard(cardId) {
+      const inp = document.getElementById('rename-card-input');
+      const card = appState.scannedItems.find(c => c.id === cardId);
+      if (!card || !inp) return;
+      const val = inp.value.trim();
+      if (!val) return;
+      card.objetoReal = val;
+      card.category = detectCategory(val);
+      saveState();
+      closeModal();
+      if (appState.scannedItems[0]?.id === cardId && !document.getElementById('scanner-result-container').classList.contains('hidden')) {
+        document.getElementById('scanner-result-card').innerHTML = renderCardHTML(card, false);
+      }
+      renderEncyclopedia();
+      sendToast('Carta Renomeada', `Agora registrada como "${val}".`, 'portal', '✏️');
+    }
+
+    function renderCardHTML(card, compact = true) {
+      const origin = DIMENSIONS[card.originDim] || DIMENSIONS.c137;
+      const activeDim = getActiveDim();
+      const rarClass = RARITY_STYLES[card.raridade] || RARITY_STYLES['Comum'];
+      return `
+        <div class="rounded-2xl p-3 space-y-2 ${origin.frameClass}">
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="px-2 py-0.5 rounded-md border text-[10px] font-black uppercase ${rarClass}">${escapeHTML(card.raridade)}</span>
+            <span class="px-2 py-0.5 rounded-md bg-space/80 border border-slate-700 text-[10px] font-bold text-slate-200">${origin.badge}</span>
+          </div>
+          ${card.thumb ? `<img src="${card.thumb}" alt="${escapeHTML(card.objetoReal)}" class="w-full ${compact ? 'h-28' : 'h-40'} object-cover rounded-xl border border-slate-800" />` : ''}
+          <div>
+            <div class="text-sm font-black text-white leading-tight">${escapeHTML(card.titulo)}</div>
+            <div class="text-[11px] text-slate-300 font-semibold mt-0.5">🌍 Terra: ${escapeHTML(card.objetoReal)}</div>
+          </div>
+          ${card.opticsSummary ? `<div class="px-2.5 py-1.5 rounded-xl bg-space/80 border border-slate-800 text-[10px] text-cyan-200 font-semibold">📡 Leitura Óptica: ${escapeHTML(card.opticsSummary)}</div>` : ''}
+          <p class="text-[11px] text-slate-200 leading-relaxed bg-space/75 rounded-xl p-2.5 border border-slate-800/80">${escapeHTML(card.lore)}</p>
+          <div class="px-2.5 py-1.5 rounded-xl bg-space/90 border text-[10px] font-bold" style="border-color:${activeDim.accent}55; color:${activeDim.accent};">
+            ${escapeHTML(activeDim.dynamicRead(card))}
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="bg-space/85 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-slate-400 font-bold">ANOMALIA</div><div class="text-xs font-black text-emerald-400">${card.stats?.anomalia || 40}</div></div>
+            <div class="bg-space/85 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-slate-400 font-bold">ENERGIA</div><div class="text-xs font-black text-sky-400">${card.stats?.energia || 40}</div></div>
+            <div class="bg-space/85 rounded-lg py-1 border border-slate-800"><div class="text-[9px] text-slate-400 font-bold">RARIDADE</div><div class="text-xs font-black text-purple-400">${card.stats?.raridade || 40}</div></div>
+          </div>
+          <div class="flex gap-1.5 pt-0.5">
+            <button type="button" onclick="rerollCardLore('${card.id}')" class="flex-1 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-extrabold text-slate-200 active:scale-95">🎲 Recalibrar Dossiê</button>
+            <button type="button" onclick="openRenameCardModal('${card.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-[10px] font-extrabold text-slate-200 active:scale-95">✏️ Renomear</button>
+          </div>
+        </div>`;
+    }
+
+    function renderEncyclopedia() {
+      const grid = document.getElementById('encyclopedia-grid');
+      const countEl = document.getElementById('encyclopedia-count');
+      if (!grid) return;
+      const q = (document.getElementById('search-encyclopedia')?.value || '').toLowerCase();
+      const rar = document.getElementById('filter-rarity')?.value || 'Todas';
+      const dim = document.getElementById('filter-dim')?.value || 'Todas';
+
+      const list = appState.scannedItems.filter(c => {
+        if (rar !== 'Todas' && c.raridade !== rar) return false;
+        if (dim !== 'Todas' && c.originDim !== dim) return false;
+        if (q && !(c.objetoReal || '').toLowerCase().includes(q) && !(c.titulo || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (countEl) countEl.textContent = appState.scannedItems.length;
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400 bg-space/60 rounded-2xl border border-slate-800">Nenhuma carta encontrada. Use o Scanner acima para catalogar o multiverso!</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(c => renderCardHTML(c, true)).join('');
+    }
+
+    // =========================================================================
+    // 7. MEESEEKS TASK BOX
+    // =========================================================================
+    let selectedTaskMin = 15;
+    let selectedTaskDiff = 'Normal';
+
+    function getMeeseeksFaceSVG(stress) {
+      if (stress === 3) {
+        return `<svg class="w-12 h-12 shrink-0 animate-shake" viewBox="0 0 96 96"><path d="M42 18 L48 6 L54 18" stroke="#f97316" stroke-width="5" fill="none"/><circle cx="48" cy="52" r="30" fill="#38bdf8" stroke="#f43f5e" stroke-width="5"/><circle cx="37" cy="46" r="5" fill="#fff"/><circle cx="37" cy="46" r="2.2" fill="#070b14"/><circle cx="59" cy="46" r="5" fill="#fff"/><circle cx="59" cy="46" r="2.2" fill="#070b14"/><ellipse cx="48" cy="65" rx="10" ry="7" fill="#070b14"/></svg>`;
+      }
+      if (stress === 2) {
+        return `<svg class="w-12 h-12 shrink-0" viewBox="0 0 96 96"><path d="M44 19 Q48 9 52 19" stroke="#f97316" stroke-width="5" fill="none"/><circle cx="48" cy="52" r="30" fill="#38bdf8" stroke="#facc15" stroke-width="4.5"/><circle cx="38" cy="47" r="4" fill="#070b14"/><circle cx="58" cy="47" r="4" fill="#070b14"/><path d="M36 63 Q48 56 60 63" stroke="#070b14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+      }
+      return getCharacterSVG('meeseeks', 'w-12 h-12');
+    }
+
+    function renderMeeseeksList() {
+      const box = document.getElementById('meeseeks-list');
+      const satEl = document.getElementById('meeseeks-satisfied-count');
+      if (satEl) satEl.textContent = appState.meeseeksSatisfied || 0;
+      if (!box) return;
+      if (!appState.meeseeksTasks.length) {
+        box.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-slate-400 bg-panel/70 rounded-2xl border border-slate-800">Nenhum Sr. Meeseeks ativo. Aperte o botão azul acima para invocar um!</div>`;
+        return;
+      }
+      const now = Date.now();
+      const dim = getActiveDim();
+      box.innerHTML = appState.meeseeksTasks.map(t => {
+        const elapsed = (now - t.createdAt) / 1000;
+        const total = Math.max(60, (t.minutes || 15) * 60);
+        const pct = Math.min(100, Math.round((elapsed / total) * 100));
+        const stress = pct >= 80 ? 3 : pct >= 45 ? 2 : 1;
+        const phrase = stress === 3
+          ? 'A EXISTÊNCIA É DOR! TERMINA LOGO ESSA TAREFA!'
+          : stress === 2
+          ? 'Ei, tá ficando meio estranho ficar vivo tanto tempo...'
+          : `Olhe para mim! ${dim.meeseeksComment}`;
+        const remMin = Math.max(0, Math.ceil((total - elapsed) / 60));
+        return `
+          <div class="bg-panel/95 border ${stress === 3 ? 'border-rose-500' : stress === 2 ? 'border-amber-400/70' : 'border-meeseeks/50'} rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-start gap-3">
+              ${getMeeseeksFaceSVG(stress)}
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-black text-white truncate">${escapeHTML(t.title)}</span>
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded bg-space border border-slate-700 text-meeseeks shrink-0">${escapeHTML(t.diff || 'Normal')}</span>
+                </div>
+                <p class="text-[11px] text-slate-300 italic mt-1">"${escapeHTML(phrase)}"</p>
+                <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mt-1.5">
+                  <span>Estresse: Nível ${stress}</span>
+                  <span>${remMin > 0 ? remMin + ' min restantes' : 'Tempo esgotado!'}</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
+                  <div class="h-full transition-all" style="width:${pct}%; background:${stress === 3 ? '#f43f5e' : stress === 2 ? '#facc15' : '#38bdf8'};"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="completeMeeseeksTask('${t.id}')" class="flex-1 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-space font-black text-xs active:scale-95">✓ Concluir (+${t.xp} XP)</button>
+              <button type="button" onclick="deleteMeeseeksTask('${t.id}')" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs active:scale-95">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function completeMeeseeksTask(id) {
+      const idx = appState.meeseeksTasks.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      const t = appState.meeseeksTasks.splice(idx, 1)[0];
+      appState.meeseeksSatisfied = (appState.meeseeksSatisfied || 0) + 1;
+      saveState();
+      playSFX('poof');
+      speakMeeseeks('Tudo pronto! Poof!', 1);
+      addXP(t.xp || 90, `Sr. Meeseeks satisfeito: ${t.title}`, 'task');
+      renderMeeseeksList();
+    }
+
+    function deleteMeeseeksTask(id) {
+      appState.meeseeksTasks = appState.meeseeksTasks.filter(t => t.id !== id);
+      saveState();
+      playSFX('click');
+      renderMeeseeksList();
+    }
+
+    // =========================================================================
+    // 8. PORTAL MAP (2400x2400 WORLD, 5 SECTORS, ZOOM, FULLSCREEN, GPS, RIFTS)
+    // =========================================================================
+    const WORLD_SIZE = 2400;
+    const FOG_GRID = 40;
+    const CELL_PX = WORLD_SIZE / FOG_GRID;
+    let playerPos = { x: 1200, y: 1200 };
+    let mapZoom = 1.0;
+    let mapMode = 'sim';
+    let gpsWatchId = null;
+    let gpsOrigin = null;
+    let radarPulseRadius = 0;
+    let portalRifts = [];
+    let portalAnimAngle = 0;
+    let exploredSet = new Set(appState.exploredCells || []);
+
+    function getSectorName(x, y) {
+      if (x < 850 && y < 850) return 'Zona Cronenberg';
+      if (x > 1550 && y < 850) return 'Cidadela Exterior';
+      if (x < 850 && y > 1550) return 'Vale da Espiga';
+      if (x > 1550 && y > 1550) return 'Núcleo Microverso';
+      return 'Subúrbio C-137';
+    }
+
+    function revealFogAt(x, y, radiusCells = 2) {
+      const gx = Math.floor(x / CELL_PX);
+      const gy = Math.floor(y / CELL_PX);
+      let changed = false;
+      for (let dx = -radiusCells; dx <= radiusCells; dx++) {
+        for (let dy = -radiusCells; dy <= radiusCells; dy++) {
+          const nx = gx + dx, ny = gy + dy;
+          if (nx >= 0 && ny >= 0 && nx < FOG_GRID && ny < FOG_GRID && Math.hypot(dx, dy) <= radiusCells + 0.3) {
+            const key = `${nx},${ny}`;
+            if (!exploredSet.has(key)) { exploredSet.add(key); changed = true; }
+          }
+        }
+      }
+      if (changed) {
+        appState.exploredCells = Array.from(exploredSet);
+        saveState();
+      }
+    }
+
+    function spawnInitialRifts() {
+      if (portalRifts.length >= 8) return;
+      while (portalRifts.length < 10) {
+        const isChar = portalRifts.filter(r => r.type === 'char').length < 3;
+        portalRifts.push({
+          id: 'rift_' + Date.now() + '_' + Math.random(),
+          type: isChar ? 'char' : 'relic',
+          x: 160 + Math.random() * (WORLD_SIZE - 320),
+          y: 160 + Math.random() * (WORLD_SIZE - 320),
+          charId: pickRand(CHARACTERS_CATALOG).id,
+          relicId: pickRand(RELICS_CATALOG).id
+        });
+      }
+    }
+
+    function spawnNearbyCharRift() {
+      playSFX('portal');
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 120 + Math.random() * 80;
+      const nx = Math.max(80, Math.min(WORLD_SIZE - 80, playerPos.x + Math.cos(angle) * dist));
+      const ny = Math.max(80, Math.min(WORLD_SIZE - 80, playerPos.y + Math.sin(angle) * dist));
+      const locked = CHARACTERS_CATALOG.filter(c => !appState.recruitedChars[c.id]);
+      const chosen = locked.length ? pickRand(locked) : pickRand(CHARACTERS_CATALOG);
+      portalRifts.push({ id: 'rift_track_' + Date.now(), type: 'char', x: nx, y: ny, charId: chosen.id });
+      sendToast('Fenda Dourada Rastreada!', 'Um personagem apareceu bem perto no radar!', 'warn', '🌟');
+      drawPortalWorld();
+    }
+
+    function movePlayer(dx, dy) {
+      if (mapMode !== 'sim') return;
+      playerPos.x = Math.max(40, Math.min(WORLD_SIZE - 40, playerPos.x + dx));
+      playerPos.y = Math.max(40, Math.min(WORLD_SIZE - 40, playerPos.y + dy));
+      revealFogAt(playerPos.x, playerPos.y, 2);
+      checkRiftCollisions();
+      drawPortalWorld();
+    }
+
+    function checkRiftCollisions() {
+      for (let i = portalRifts.length - 1; i >= 0; i--) {
+        const r = portalRifts[i];
+        if (Math.hypot(r.x - playerPos.x, r.y - playerPos.y) < 42) {
+          portalRifts.splice(i, 1);
+          spawnInitialRifts();
+          if (r.type === 'relic') {
+            const rel = addRelic(r.relicId);
+            playSFX('portal');
+            addXP(65, `Relíquia coletada: ${rel.icon} ${rel.name}`, 'rift');
+            openModal(`
+              <div class="bg-panel border-2 rounded-2xl p-5 text-center space-y-3" style="border-color:var(--accent)">
+                <div class="text-5xl">${rel.icon}</div>
+                <div class="text-xs font-black uppercase" style="color:var(--accent)">Relíquia Dimensional Coletada!</div>
+                <h3 class="text-lg font-black text-white">${escapeHTML(rel.name)}</h3>
+                <p class="text-xs text-slate-300">Raridade: <strong>${escapeHTML(rel.rarity)}</strong> • Total no álbum: <strong>${getUniqueRelicsCount()}/36</strong></p>
+                <button type="button" onclick="closeModal()" class="w-full py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">Continuar Explorando</button>
+              </div>`);
+          } else {
+            openCharEncounterModal(r.charId);
+          }
+          break;
+        }
+      }
+    }
+
+    function openCharEncounterModal(charId) {
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId) || CHARACTERS_CATALOG[1];
+      const already = !!appState.recruitedChars[ch.id];
+      playSFX('portal');
+      openModal(`
+        <div class="bg-panel border-2 border-amber-400 rounded-2xl p-4 text-center space-y-3">
+          <div class="text-xs font-black uppercase text-amber-300">🌟 Fenda Dourada — Encontro!</div>
+          <div class="flex justify-center">${getCharacterSVG(ch.id, 'w-20 h-20')}</div>
+          <div>
+            <h3 class="text-lg font-black text-white">${escapeHTML(ch.name)}</h3>
+            <p class="text-xs text-slate-300 italic mt-0.5">"${escapeHTML(ch.quote)}"</p>
+            <p class="text-[11px] text-amber-300 font-bold mt-1">Passiva: ${escapeHTML(ch.passive)} ${already ? '(Já recrutado)' : ''}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="startCharRecruitBattle('${ch.id}')" class="py-2.5 rounded-xl bg-rose-600 text-white font-black text-xs active:scale-95">⚔️ Batalhar (100%)</button>
+            <button type="button" onclick="tryQuickCapture('${ch.id}')" class="py-2.5 rounded-xl bg-amber-400 text-space font-black text-xs active:scale-95">🎯 Captura Rápida</button>
+          </div>
+        </div>`);
+    }
+
+    function tryQuickCapture(charId) {
+      closeModal();
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId);
+      if (!ch) return;
+      if (Math.random() < 0.55) {
+        recruitCharacter(ch.id);
+      } else {
+        playSFX('hit');
+        sendToast('Escapou pelo Portal!', `${ch.name} fugiu. Tente batalhar na próxima!`, 'warn', '💨');
+      }
+    }
+
+    function recruitCharacter(charId) {
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId);
+      if (!ch) return;
+      const isNew = !appState.recruitedChars[ch.id];
+      if (isNew) appState.recruitedChars[ch.id] = { recruitedAt: Date.now(), wins: 0 };
+      saveState();
+      updateHUD();
+      renderGarage();
+      playSFX('portal');
+      addXP(isNew ? 150 : 75, isNew ? `${ch.name} entrou para o seu elenco!` : `Bônus de encontro com ${ch.name}!`, 'rift');
+    }
+
+    function setMapMode(mode) {
+      mapMode = mode;
+      const simBtn = document.getElementById('btn-mode-sim');
+      const gpsBtn = document.getElementById('btn-mode-gps');
+      const banner = document.getElementById('gps-status-banner');
+      const dpad = document.getElementById('floating-dpad');
+      if (mode === 'sim') {
+        simBtn.style.background = 'var(--accent)'; simBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-black text-space';
+        gpsBtn.style.background = 'transparent'; gpsBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300';
+        dpad.classList.remove('opacity-40', 'pointer-events-none');
+        banner.classList.add('hidden');
+        if (gpsWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId = null; }
+      } else {
+        gpsBtn.style.background = 'var(--accent)'; gpsBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-black text-space';
+        simBtn.style.background = 'transparent'; simBtn.className = 'px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300';
+        dpad.classList.add('opacity-40', 'pointer-events-none');
+        banner.classList.remove('hidden');
+        if (!navigator.geolocation) {
+          banner.textContent = '⚠️ GPS indisponível neste navegador. Volte ao Modo Simulação!';
+          return;
+        }
+        banner.textContent = '📡 Conectando ao GPS real... Caminhe para explorar!';
+        gpsWatchId = navigator.geolocation.watchPosition(pos => {
+          const { latitude, longitude } = pos.coords;
+          if (!gpsOrigin) gpsOrigin = { lat: latitude, lng: longitude };
+          playerPos.x = Math.max(40, Math.min(WORLD_SIZE - 40, 1200 + (longitude - gpsOrigin.lng) * 240000));
+          playerPos.y = Math.max(40, Math.min(WORLD_SIZE - 40, 1200 - (latitude - gpsOrigin.lat) * 240000));
+          banner.textContent = `📡 GPS Ativo (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+          revealFogAt(playerPos.x, playerPos.y, 2);
+          checkRiftCollisions();
+          drawPortalWorld();
+        }, () => {
+          banner.textContent = '⚠️ Permissão de GPS negada. Você pode usar o Modo Simulação!';
+        }, { enableHighAccuracy: true, maximumAge: 4000, timeout: 10000 });
+      }
+    }
+
+    function resizePortalCanvas() {
+      const canvas = document.getElementById('portal-canvas');
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+    }
+
+    function drawPortalWorld() {
+      const canvas = document.getElementById('portal-canvas');
+      if (!canvas) return;
+      if (canvas.width === 0) resizePortalCanvas();
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      if (!w || !h) return;
+      const dim = getActiveDim();
+
+      ctx.fillStyle = '#060b16';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(mapZoom, mapZoom);
+      ctx.translate(-playerPos.x, -playerPos.y);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= WORLD_SIZE; x += 120) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, WORLD_SIZE); ctx.stroke();
+      }
+      for (let y = 0; y <= WORLD_SIZE; y += 120) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WORLD_SIZE, y); ctx.stroke();
+      }
+
+      // Fog of war
+      ctx.fillStyle = `rgba(${dim.fog}, 0.16)`;
+      for (let gx = 0; gx < FOG_GRID; gx++) {
+        for (let gy = 0; gy < FOG_GRID; gy++) {
+          if (!exploredSet.has(`${gx},${gy}`)) {
+            ctx.fillRect(gx * CELL_PX, gy * CELL_PX, CELL_PX + 1, CELL_PX + 1);
+          }
+        }
+      }
+
+      // Radar pulse
+      if (radarPulseRadius > 0) {
+        ctx.strokeStyle = dim.accent;
+        ctx.lineWidth = 3;
+        ctx.globalAlpha = Math.max(0, 1 - radarPulseRadius / 420);
+        ctx.beginPath(); ctx.arc(playerPos.x, playerPos.y, radarPulseRadius, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+        radarPulseRadius += 12;
+        if (radarPulseRadius > 420) radarPulseRadius = 0;
+      }
+
+      // Rifts
+      let nearest = null, nearestDist = Infinity;
+      portalRifts.forEach(r => {
+        const d = Math.hypot(r.x - playerPos.x, r.y - playerPos.y);
+        if (d < nearestDist) { nearestDist = d; nearest = r; }
+        ctx.save();
+        ctx.translate(r.x, r.y);
+        ctx.rotate(portalAnimAngle);
+        const col = r.type === 'char' ? '#facc15' : '#39ff14';
+        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.5, col);
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Player marker
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(playerPos.x, playerPos.y, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.stroke();
+
+      ctx.restore();
+
+      // Update HUD stats
+      const pct = ((exploredSet.size / (FOG_GRID * FOG_GRID)) * 100).toFixed(1);
+      document.getElementById('map-explored-pct').textContent = `${pct}%`;
+      document.getElementById('map-sector-name').textContent = getSectorName(playerPos.x, playerPos.y);
+      if (nearest) {
+        const meters = Math.round(nearestDist * 0.5);
+        document.getElementById('map-nearest-dist').textContent = `${meters}m`;
+        document.getElementById('compass-label').textContent = `Fenda: ${meters}m`;
+        const deg = Math.atan2(nearest.y - playerPos.y, nearest.x - playerPos.x) * (180 / Math.PI);
+        document.getElementById('compass-arrow').style.transform = `rotate(${deg}deg)`;
+      }
+    }
+
+    // =========================================================================
+    // 9. GARAGEM (FUSÃO, FORJA, ÁLBUM 36 RELÍQUIAS, ELENCO 20 PERSONAGENS)
+    // =========================================================================
+    let fusionSlot1 = null, fusionSlot2 = null;
+
+    function switchGarageSub(sub) {
+      playSFX('click');
+      ['fusion', 'album', 'chars'].forEach(s => {
+        document.getElementById(`garage-sub-${s}`).classList.toggle('hidden', s !== sub);
+      });
+      document.querySelectorAll('.gsub-btn').forEach(btn => {
+        const active = btn.dataset.gsub === sub;
+        btn.style.background = active ? 'var(--accent)' : 'transparent';
+        btn.className = `gsub-btn py-2 px-2 rounded-xl text-[11px] sm:text-xs ${active ? 'font-black text-space' : 'font-bold text-slate-300'}`;
+      });
+      renderGarage();
+    }
+
+    function renderGarage() {
+      // Fusion slots
+      const renderSlot = (elId, card, num) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (!card) {
+          el.innerHTML = `<span class="text-2xl mb-1">➕</span><span class="text-xs font-bold text-slate-400">Selecionar Carta ${num}</span>`;
+        } else {
+          el.innerHTML = `<div class="text-xs font-black text-white leading-tight">${escapeHTML(card.objetoReal)}</div><div class="text-[10px] text-emerald-400 font-bold mt-1">${escapeHTML(card.raridade)}</div><div class="text-[10px] text-slate-400">ANO ${card.stats?.anomalia || 40} • ENE ${card.stats?.energia || 40}</div>`;
+        }
+      };
+      renderSlot('fusion-slot-1', appState.scannedItems.find(c => c.id === fusionSlot1), 1);
+      renderSlot('fusion-slot-2', appState.scannedItems.find(c => c.id === fusionSlot2), 2);
+
+      // Duplicate relics count
+      let dupes = 0;
+      Object.values(appState.relics).forEach(cnt => { if (cnt > 1) dupes += (cnt - 1); });
+      const forgeEl = document.getElementById('forge-available-count');
+      if (forgeEl) forgeEl.textContent = `${dupes} extras`;
+
+      // Album (36 relics)
+      const uniq = getUniqueRelicsCount();
+      const pct = Math.round((uniq / RELICS_CATALOG.length) * 100);
+      document.getElementById('album-progress-text').textContent = `${uniq} / 36 (${pct}%)`;
+      document.getElementById('album-progress-bar').style.width = `${pct}%`;
+      document.getElementById('album-grid').innerHTML = RELICS_CATALOG.map(r => {
+        const cnt = appState.relics[r.id] || 0;
+        if (!cnt) {
+          return `<div class="bg-space/60 border border-slate-800 rounded-xl p-2 text-center opacity-50"><div class="text-2xl grayscale">❓</div><div class="text-[10px] font-bold text-slate-500 mt-1">???</div></div>`;
+        }
+        return `<div class="bg-space/90 border border-slate-700 rounded-xl p-2 text-center relative"><span class="absolute top-1 right-1 text-[9px] font-black px-1.5 rounded bg-slate-800 text-amber-300">x${cnt}</span><div class="text-2xl">${r.icon}</div><div class="text-[10px] font-black text-white leading-tight mt-1">${escapeHTML(r.name)}</div><div class="text-[9px] text-slate-400">${escapeHTML(r.rarity)}</div></div>`;
+      }).join('');
+
+      // Characters (20)
+      const recCount = Object.keys(appState.recruitedChars).length;
+      document.getElementById('chars-progress-text').textContent = `${recCount} / 20`;
+      document.getElementById('chars-grid').innerHTML = CHARACTERS_CATALOG.map(ch => {
+        const unlocked = !!appState.recruitedChars[ch.id];
+        const eq = appState.equippedPartner === ch.id;
+        if (!unlocked) {
+          return `<div class="bg-space/60 border border-slate-800 rounded-2xl p-2.5 text-center opacity-55 flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl">🔒</div><div class="text-[11px] font-black text-slate-400">${escapeHTML(ch.name)}</div><div class="text-[9px] text-slate-500">Ache em Fenda 🟡</div></div>`;
+        }
+        return `<button type="button" onclick="equipPartner('${ch.id}')" class="bg-space/90 border-2 ${eq ? 'border-amber-400' : 'border-slate-700'} rounded-2xl p-2.5 text-center flex flex-col items-center gap-1 active:scale-95">
+          ${getCharacterSVG(ch.id, 'w-14 h-14')}
+          <div class="text-[11px] font-black text-white leading-tight">${escapeHTML(ch.name)}</div>
+          <div class="text-[9px] text-amber-300 font-bold leading-tight">${escapeHTML(ch.passive)}</div>
+          <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${eq ? 'bg-amber-400 text-space' : 'bg-slate-800 text-slate-300'}">${eq ? '★ EQUIPADO' : 'Equipar'}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function equipPartner(charId) {
+      if (!appState.recruitedChars[charId]) return;
+      appState.equippedPartner = charId;
+      saveState();
+      playSFX('click');
+      renderGarage();
+      renderArenaLobby();
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId);
+      sendToast('Parceiro Equipado!', `${ch.name} (${ch.passive})`, 'warn', '★');
+    }
+
+    function openCardPickerModal(slotNum) {
+      playSFX('click');
+      if (appState.scannedItems.length < 2) {
+        sendToast('Cartas Insuficientes', 'Escaneie pelo menos 2 cartas no Scanner para fundir!', 'warn', '⚗️');
+        return;
+      }
+      const otherId = slotNum === 1 ? fusionSlot2 : fusionSlot1;
+      const items = appState.scannedItems.filter(c => c.id !== otherId).map(c => `
+        <button type="button" onclick="pickFusionCard(${slotNum}, '${c.id}')" class="w-full text-left p-2.5 rounded-xl bg-space border border-slate-700 hover:border-emerald-400 flex items-center justify-between gap-2">
+          <div class="min-w-0"><div class="text-xs font-black text-white truncate">${escapeHTML(c.objetoReal)}</div><div class="text-[10px] text-slate-400">${escapeHTML(c.raridade)} • ANO ${c.stats?.anomalia || 40}</div></div>
+          <span class="text-xs font-black text-emerald-400">Escolher</span>
+        </button>`).join('');
+      openModal(`<div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-2.5"><h3 class="text-sm font-black text-white">Selecionar Carta ${slotNum}</h3><div class="space-y-2 max-h-72 overflow-y-auto">${items}</div></div>`);
+    }
+
+    function pickFusionCard(slotNum, cardId) {
+      if (slotNum === 1) fusionSlot1 = cardId; else fusionSlot2 = cardId;
+      closeModal();
+      renderGarage();
+    }
+
+    function fuseSelectedCards() {
+      const c1 = appState.scannedItems.find(c => c.id === fusionSlot1);
+      const c2 = appState.scannedItems.find(c => c.id === fusionSlot2);
+      if (!c1 || !c2 || c1.id === c2.id) {
+        sendToast('Selecione 2 Cartas', 'Escolha duas cartas diferentes nos slots da Bancada.', 'warn', '⚗️');
+        return;
+      }
+      const dim = getActiveDim();
+      const tiers = ['Comum', 'Incomum', 'Raro', 'Épico', 'Nível Cidadela', 'Mítico Ômega'];
+      const maxIdx = Math.max(tiers.indexOf(c1.raridade), tiers.indexOf(c2.raridade));
+      const newRarity = tiers[Math.min(tiers.length - 1, maxIdx + 1)];
+      const fused = {
+        id: 'fused_' + Date.now(),
+        objetoReal: `${c1.objetoReal} + ${c2.objetoReal}`,
+        category: 'artefato',
+        titulo: `Invenção Absurda: ${c1.objetoReal.split(' ')[0]}-${c2.objetoReal.split(' ')[0]}`,
+        lore: `Fusão experimental da Garagem em ${dim.name} unindo "${c1.objetoReal}" e "${c2.objetoReal}". O protótipo vibra em frequência ${newRarity} e deixa o Conselho da Cidadela nervoso.`,
+        raridade: newRarity,
+        xp: 220,
+        originDim: dim.id,
+        stats: {
+          anomalia: Math.min(99, Math.round(((c1.stats?.anomalia || 40) + (c2.stats?.anomalia || 40)) * 0.62)),
+          energia: Math.min(99, Math.round(((c1.stats?.energia || 40) + (c2.stats?.energia || 40)) * 0.62)),
+          raridade: Math.min(99, Math.round(((c1.stats?.raridade || 40) + (c2.stats?.raridade || 40)) * 0.62))
+        },
+        thumb: c1.thumb || c2.thumb || null,
+        createdAt: Date.now()
+      };
+      appState.scannedItems = appState.scannedItems.filter(c => c.id !== c1.id && c.id !== c2.id);
+      appState.scannedItems.unshift(fused);
+      fusionSlot1 = null; fusionSlot2 = null;
+      saveState();
+      playSFX('portal');
+      addXP(220, `Invenção criada: ${fused.titulo}!`, 'general');
+      renderGarage();
+      renderEncyclopedia();
+    }
+
+    function forgeDuplicateRelics() {
+      const dupeIds = [];
+      Object.entries(appState.relics).forEach(([id, cnt]) => {
+        for (let i = 1; i < cnt; i++) dupeIds.push(id);
+      });
+      if (dupeIds.length < 3) {
+        sendToast('Faltam Relíquias Extras', 'Você precisa de 3 relíquias duplicadas para forjar.', 'warn', '🔥');
+        return;
+      }
+      for (let i = 0; i < 3; i++) appState.relics[dupeIds[i]]--;
+      const rares = RELICS_CATALOG.filter(r => r.rarity === 'Épico' || r.rarity === 'Nível Cidadela');
+      const reward = addRelic(pickRand(rares).id);
+      playSFX('portal');
+      addXP(180, `Forja concluída! Ganhou ${reward.icon} ${reward.name}!`, 'general');
+      renderGarage();
+    }
+
+    // =========================================================================
+    // 10. ARENA DA CIDADELA — EXACT 5-BOSS LADDER & TURN-BASED BATTLES
+    // =========================================================================
+    const BOSS_LADDER = [
+      {
+        id: 'boss_gromflomite', tier: 1, name: 'Gromflomite', sub: 'Soldado da Federação Galáctica',
+        avatar: 'boss_gromflomite', hp: 160, atk: 20, xp: 200,
+        specials: ['Rifle de Plasma', 'Multa Burocrática'],
+        quote: 'Pare imediatamente em nome da Federação Galáctica!'
+      },
+      {
+        id: 'boss_robo', tier: 2, name: 'Robô da Federação', sub: 'Unidade Tática de Segurança',
+        avatar: 'boss_robo', hp: 240, atk: 26, xp: 280,
+        specials: ['Rajada Laser', 'Protocolo de Escudo'],
+        quote: 'Alvo detectado. Iniciando protocolo de contenção.'
+      },
+      {
+        id: 'boss_rick_cidadela', tier: 3, name: 'Rick da Cidadela', sub: 'Agente da Cidadela dos Ricks',
+        avatar: 'boss_rick_cidadela', hp: 330, atk: 33, xp: 380,
+        specials: ['Disparo de Portal', 'Sobrecarga de Gadget'],
+        quote: 'Você está infringindo 14 códigos da Cidadela!'
+      },
+      {
+        id: 'boss_rick_prime', tier: 4, name: 'Rick Prime', sub: 'Arquiteto do Multiverso',
+        avatar: 'boss_rick_prime', hp: 440, atk: 41, xp: 520,
+        specials: ['Arma Ômega', 'Colapso Quântico'],
+        quote: 'Eu inventei a viagem interdimensional. Você é só um eco.'
+      },
+      {
+        id: 'boss_evil_morty', tier: 5, name: 'Evil Morty', sub: 'Chefe Final Supremo',
+        avatar: 'boss_evil_morty', hp: 580, atk: 50, xp: 750,
+        specials: ['Hack da Curva Finita', 'Rasgo Dimensional'],
+        quote: 'A Curva Finita Central acabou. Agora você responde a mim.'
+      }
+    ];
+
+    let battleState = null;
+
+    function getBattleDeck() {
+      const deck = appState.scannedItems.slice(0, 3).map(c => ({
+        name: c.objetoReal,
+        originDim: c.originDim || 'c137',
+        ano: c.stats?.anomalia || 50,
+        ene: c.stats?.energia || 50,
+        maxHp: 110 + Math.round((c.stats?.raridade || 40) * 1.4),
+        hp: 110 + Math.round((c.stats?.raridade || 40) * 1.4),
+        shield: 0
+      }));
+      const loaners = [
+        { name: 'Plumbus de Empréstimo', originDim: 'c137', ano: 52, ene: 50, maxHp: 155, hp: 155, shield: 0 },
+        { name: 'Bateria da Garagem', originDim: 'microverso', ano: 48, ene: 60, maxHp: 165, hp: 165, shield: 0 },
+        { name: 'Cristal de Teste', originDim: 'cidadela', ano: 58, ene: 54, maxHp: 170, hp: 170, shield: 0 }
+      ];
+      let li = 0;
+      while (deck.length < 3) { deck.push({ ...loaners[li++] }); }
+      return deck;
+    }
+
+    function renderArenaLobby() {
+      document.getElementById('arena-wins-count').textContent = appState.battlesWon || 0;
+      const partner = CHARACTERS_CATALOG.find(c => c.id === appState.equippedPartner) || CHARACTERS_CATALOG[0];
+      document.getElementById('arena-partner-banner').innerHTML = `
+        ${getCharacterSVG(partner.id, 'w-12 h-12')}
+        <div class="min-w-0 flex-1">
+          <div class="text-[10px] font-black uppercase text-amber-300">★ Parceiro Ativo</div>
+          <div class="text-xs font-black text-white truncate">${escapeHTML(partner.name)}</div>
+          <div class="text-[10px] text-slate-300">${escapeHTML(partner.passive)}</div>
+        </div>
+        <button type="button" onclick="switchTab('garage'); switchGarageSub('chars');" class="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-[10px] font-bold text-white">Trocar</button>`;
+
+      const deck = getBattleDeck();
+      document.getElementById('arena-deck-slots').innerHTML = deck.map(c => {
+        const d = DIMENSIONS[c.originDim] || DIMENSIONS.c137;
+        return `<div class="rounded-xl p-2 text-center ${d.frameClass}">
+          <div class="text-[10px] font-black text-white truncate">${escapeHTML(c.name)}</div>
+          <div class="text-[9px] text-slate-300 mt-0.5">HP ${c.maxHp} • ANO ${c.ano}</div>
+          <div class="text-[9px] font-bold mt-0.5" style="color:${d.accent}">${d.badge}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('boss-ladder-grid').innerHTML = BOSS_LADDER.map((b, idx) => {
+        const beaten = appState.bossesDefeated.includes(b.id);
+        const unlocked = idx === 0 || appState.bossesDefeated.includes(BOSS_LADDER[idx - 1].id);
+        if (!unlocked) {
+          return `<div class="bg-space/60 border border-slate-800 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1 opacity-55">
+            <div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl">🔒</div>
+            <div class="text-[11px] font-black text-slate-400 leading-tight">${b.tier}. ${escapeHTML(b.name)}</div>
+            <div class="text-[9px] text-slate-500">Vença o Chefe ${b.tier - 1}</div>
+          </div>`;
+        }
+        return `<button type="button" onclick="startBossBattle('${b.id}')" class="bg-space/90 border-2 ${beaten ? 'border-emerald-500/70' : 'border-slate-700 hover:border-amber-400/70'} rounded-2xl p-2.5 flex flex-col items-center text-center gap-1 active:scale-95">
+          ${getCharacterSVG(b.avatar, 'w-14 h-14')}
+          <div class="text-[11px] font-black text-white leading-tight">${b.tier}. ${escapeHTML(b.name)}</div>
+          <div class="text-[9px] text-slate-400 leading-tight">${escapeHTML(b.sub)}</div>
+          <div class="text-[9px] font-extrabold ${beaten ? 'text-emerald-400' : 'text-rose-400'}">${beaten ? '🏆 Derrotado' : `HP ${b.hp} • ATK ${b.atk}`}</div>
+        </button>`;
+      }).join('');
+    }
+
+    function startQuickBattle() {
+      const opp = pickRand(CHARACTERS_CATALOG.filter(c => c.id !== appState.equippedPartner));
+      beginBattle({
+        name: opp.name, avatar: opp.id, hp: opp.hp + 40, atk: opp.atk, xp: 140,
+        specials: ['Golpe Interdimensional'], quote: opp.quote, recruitChar: null, bossId: null
+      });
+    }
+
+    function startCharRecruitBattle(charId) {
+      closeModal();
+      switchTab('citadel');
+      const ch = CHARACTERS_CATALOG.find(c => c.id === charId) || CHARACTERS_CATALOG[1];
+      beginBattle({
+        name: ch.name, avatar: ch.id, hp: ch.hp + 20, atk: ch.atk, xp: 160,
+        specials: ['Ataque de Fenda'], quote: ch.quote, recruitChar: ch.id, bossId: null
+      });
+    }
+
+    function startBossBattle(bossId) {
+      const b = BOSS_LADDER.find(x => x.id === bossId);
+      if (!b) return;
+      beginBattle({
+        name: b.name, avatar: b.avatar, hp: b.hp, atk: b.atk, xp: b.xp,
+        specials: b.specials, quote: b.quote, recruitChar: null, bossId: b.id
+      });
+    }
+
+    function beginBattle(enemy) {
+      playSFX('portal');
+      const partner = CHARACTERS_CATALOG.find(c => c.id === appState.equippedPartner) || CHARACTERS_CATALOG[0];
+      const deck = getBattleDeck();
+      if (partner.bonusType === 'hp') {
+        deck.forEach(c => { c.maxHp = Math.round(c.maxHp * (1 + partner.bonusVal)); c.hp = c.maxHp; });
+      }
+      battleState = {
+        enemy: { ...enemy, maxHp: enemy.hp, shield: 0 },
+        deck,
+        activeIdx: 0,
+        charge: partner.bonusType === 'charge' ? partner.bonusVal : 0,
+        partnerUsed: false,
+        busy: false,
+        partner
+      };
+      document.getElementById('arena-lobby').classList.add('hidden');
+      document.getElementById('arena-battle').classList.remove('hidden');
+      document.getElementById('battle-log').innerHTML = '';
+      addBattleLog(`⚔️ <strong>${escapeHTML(enemy.name)}</strong> entrou na Arena!`);
+      renderBattleUI();
+    }
+
+    function addBattleLog(html) {
+      const log = document.getElementById('battle-log');
+      if (!log) return;
+      const p = document.createElement('div');
+      p.innerHTML = html;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function triggerHitAnim(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.remove('animate-hit'); void el.offsetWidth; el.classList.add('animate-hit');
+    }
+
+    function renderBattleUI() {
+      if (!battleState) return;
+      const { enemy, deck, activeIdx, charge, partnerUsed, partner } = battleState;
+      const cur = deck[activeIdx];
+      const origin = DIMENSIONS[cur.originDim] || DIMENSIONS.c137;
+
+      document.getElementById('battle-enemy-avatar').innerHTML = getCharacterSVG(enemy.avatar, 'w-16 h-16');
+      document.getElementById('battle-enemy-name').textContent = enemy.name;
+      document.getElementById('battle-enemy-hp-text').textContent = `${Math.max(0, enemy.hp)}/${enemy.maxHp}`;
+      document.getElementById('battle-enemy-hp-bar').style.width = `${Math.max(0, Math.round((enemy.hp / enemy.maxHp) * 100))}%`;
+      document.getElementById('battle-enemy-quote').textContent = `"${enemy.quote}"`;
+
+      const pBox = document.getElementById('battle-player-box');
+      pBox.className = `rounded-2xl p-3 space-y-2 ${origin.frameClass}`;
+      document.getElementById('battle-player-name').textContent = `${cur.name} (${origin.code})`;
+      document.getElementById('battle-player-stats').textContent = `ANO ${cur.ano} • ENE ${cur.ene} • Carta ${activeIdx + 1}/3`;
+      document.getElementById('battle-player-hp-text').textContent = `${Math.max(0, cur.hp)}/${cur.maxHp}`;
+      document.getElementById('battle-player-shield-text').textContent = `🛡️ ${cur.shield}`;
+      document.getElementById('battle-player-hp-bar').style.width = `${Math.max(0, Math.round((cur.hp / cur.maxHp) * 100))}%`;
+
+      document.getElementById('battle-charge-text').textContent = `${charge}%`;
+      document.getElementById('battle-charge-bar').style.width = `${charge}%`;
+
+      const ultBtn = document.getElementById('btn-act-ultimate');
+      if (charge >= 100) {
+        ultBtn.disabled = false;
+        ultBtn.className = 'py-2.5 px-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-purple-500 text-space font-black text-xs active:scale-95';
+        ultBtn.textContent = '🌀 DISPARAR PORTAL!';
+      } else {
+        ultBtn.disabled = true;
+        ultBtn.className = 'py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs';
+        ultBtn.textContent = `🌀 Carga de Portal (${charge}%)`;
+      }
+
+      const partBtn = document.getElementById('btn-act-partner');
+      partBtn.disabled = partnerUsed;
+      partBtn.textContent = partnerUsed ? `★ ${partner.name} (Usado)` : `★ Golpe: ${partner.name}`;
+      partBtn.className = partnerUsed
+        ? 'py-2.5 px-2.5 rounded-xl bg-slate-800 text-slate-500 font-black text-xs'
+        : 'py-2.5 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/60 text-amber-200 font-black text-xs active:scale-95';
+    }
+
+    function playerBattleAction(action) {
+      if (!battleState || battleState.busy) return;
+      const { enemy, deck, activeIdx, partner } = battleState;
+      const cur = deck[activeIdx];
+      const dim = getActiveDim();
+      const dimAtkMult = dim.id === 'cidadela' ? 1.15 : 1.0;
+
+      if (action === 'swap') {
+        const nextIdx = deck.findIndex((c, i) => i !== activeIdx && c.hp > 0);
+        if (nextIdx === -1) { addBattleLog('⚠️ Nenhuma outra carta viva para trocar!'); return; }
+        battleState.activeIdx = nextIdx;
+        playSFX('click');
+        addBattleLog(`🔄 Trocou para <strong>${escapeHTML(deck[nextIdx].name)}</strong>!`);
+        renderBattleUI();
+        return;
+      }
+
+      battleState.busy = true;
+      if (action === 'attack') {
+        let dmg = Math.round((cur.ano * 0.55 + cur.ene * 0.25 + 14) * dimAtkMult * (partner.bonusType === 'atk' ? (1 + partner.bonusVal) : 1));
+        const critChance = 0.14 + (partner.bonusType === 'crit' ? partner.bonusVal : 0);
+        const isCrit = Math.random() < critChance;
+        if (isCrit) dmg = Math.round(dmg * 1.45);
+        enemy.hp -= dmg;
+        battleState.charge = Math.min(100, battleState.charge + 30);
+        playSFX('hit'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`⚡ ${escapeHTML(cur.name)} causou <strong>${dmg}</strong> de dano${isCrit ? ' (CRÍTICO!)' : ''}!`);
+      } else if (action === 'shield') {
+        const sh = Math.round((cur.ene * 0.55 + 18) * (partner.bonusType === 'shield' ? (1 + partner.bonusVal) : 1));
+        cur.shield += sh;
+        battleState.charge = Math.min(100, battleState.charge + 25);
+        playSFX('click');
+        addBattleLog(`🛡️ ${escapeHTML(cur.name)} ativou <strong>+${sh}</strong> de Escudo!`);
+      } else if (action === 'ultimate' && battleState.charge >= 100) {
+        const dmg = Math.round((cur.ano + cur.ene + 45) * dimAtkMult);
+        enemy.hp -= dmg;
+        battleState.charge = 0;
+        playSFX('portal'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`🌀 <strong>CARGA DE PORTAL!</strong> Causou <strong>${dmg}</strong> de dano massivo!`);
+      } else if (action === 'partner' && !battleState.partnerUsed) {
+        battleState.partnerUsed = true;
+        const dmg = Math.round(partner.atk * 2.1 * dimAtkMult);
+        enemy.hp -= dmg;
+        cur.shield += 18;
+        playSFX('portal'); triggerHitAnim('battle-enemy-box');
+        addBattleLog(`★ <strong>${escapeHTML(partner.name)}</strong> atacou causando <strong>${dmg}</strong> de dano + 18 Escudo!`);
+      }
+
+      renderBattleUI();
+      if (enemy.hp <= 0) { finishBattle(true); return; }
+
+      setTimeout(() => {
+        if (!battleState) return;
+        const specials = enemy.specials || ['Ataque Quântico'];
+        const isSpecial = Math.random() < 0.34;
+        const chosenSpec = pickRand(specials);
+
+        if (isSpecial && chosenSpec.toLowerCase().includes('escudo')) {
+          enemy.hp = Math.min(enemy.maxHp, enemy.hp + 28);
+          playSFX('click');
+          addBattleLog(`🛡️ ${escapeHTML(enemy.name)} ativou <strong>${escapeHTML(chosenSpec)}</strong> (+28 HP)!`);
+        } else {
+          const eDmg = Math.max(10, Math.round(enemy.atk * (isSpecial ? 1.32 : (0.85 + Math.random() * 0.3))));
+          let rem = eDmg;
+          if (cur.shield > 0) { const ab = Math.min(cur.shield, rem); cur.shield -= ab; rem -= ab; }
+          cur.hp -= rem;
+          playSFX(isSpecial ? 'portal' : 'hit'); triggerHitAnim('battle-player-box');
+          addBattleLog(isSpecial
+            ? `🔥 ${escapeHTML(enemy.name)} usou <strong>${escapeHTML(chosenSpec)}</strong> causando <strong>${rem}</strong> de dano!`
+            : `💥 ${escapeHTML(enemy.name)} atacou causando <strong>${rem}</strong> de dano!`);
+        }
+
+        if (cur.hp <= 0) {
+          cur.hp = 0;
+          const nextAlive = deck.findIndex(c => c.hp > 0);
+          if (nextAlive === -1) { finishBattle(false); return; }
+          battleState.activeIdx = nextAlive;
+          addBattleLog(`⚠️ ${escapeHTML(cur.name)} caiu! <strong>${escapeHTML(deck[nextAlive].name)}</strong> entrou!`);
+        }
+        battleState.busy = false;
+        renderBattleUI();
+      }, 650);
+    }
+
+    function finishBattle(victory) {
+      const enemy = battleState.enemy;
+      battleState = null;
+      document.getElementById('arena-battle').classList.add('hidden');
+      document.getElementById('arena-lobby').classList.remove('hidden');
+
+      if (victory) {
+        appState.battlesWon = (appState.battlesWon || 0) + 1;
+        let relicMsg = '';
+        if (enemy.bossId) {
+          if (!appState.bossesDefeated.includes(enemy.bossId)) appState.bossesDefeated.push(enemy.bossId);
+          const rel = addRelic(pickRand(RELICS_CATALOG).id);
+          relicMsg = ` + Relíquia ${rel.icon} ${rel.name}`;
+        }
+        saveState();
+        playSFX('portal');
+        addXP(enemy.xp || 200, `Vitória contra ${enemy.name}!${relicMsg}`, 'general');
+        if (enemy.recruitChar) recruitCharacter(enemy.recruitChar);
+      } else {
+        playSFX('hit');
+        sendToast('Derrota na Arena', 'Recupere o time ou funda cartas mais fortes na Garagem!', 'danger', '💀');
+      }
+      renderArenaLobby();
+    }
+
+    // =========================================================================
+    // 11. BACKUP VAULT, RESET & MODALS
+    // =========================================================================
+    function openModal(html) {
+      document.getElementById('app-modal-content').innerHTML = html;
+      document.getElementById('app-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('app-modal').classList.add('hidden');
+    }
+
+    function openBackupModal() {
+      playSFX('click');
+      let code = '';
+      try { code = btoa(unescape(encodeURIComponent(JSON.stringify(appState)))); } catch (e) { code = JSON.stringify(appState); }
+      openModal(`
+        <div class="bg-panel border border-slate-700 rounded-2xl p-4 space-y-3">
+          <h3 class="text-base font-black text-white">💾 Cofre de Backup Dimensional</h3>
+          <p class="text-xs text-slate-400">Copie o código abaixo para salvar seu progresso ou cole um código antigo para restaurar.</p>
+          <textarea id="backup-code-box" rows="4" class="w-full p-2.5 rounded-xl bg-space border border-slate-700 text-[10px] text-emerald-300 font-mono">${escapeHTML(code)}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="copyBackupCode()" class="py-2.5 rounded-xl font-black text-xs text-space" style="background:var(--accent)">📋 Copiar Código</button>
+            <button type="button" onclick="importBackupCode()" class="py-2.5 rounded-xl bg-sky-600 text-white font-black text-xs">📥 Restaurar</button>
+          </div>
+        </div>`);
+    }
+
+    function copyBackupCode() {
+      const ta = document.getElementById('backup-code-box');
+      if (!ta) return;
+      ta.select();
+      try { document.execCommand('copy'); sendToast('Código Copiado!', 'Guarde no bloco de notas do celular.', 'portal', '📋'); } catch (e) {}
+    }
+
+    function importBackupCode() {
+      const ta = document.getElementById('backup-code-box');
+      if (!ta) return;
+      try {
+        const raw = ta.value.trim();
+        const jsonStr = raw.startsWith('{') ? raw : decodeURIComponent(escape(atob(raw)));
+        const data = JSON.parse(jsonStr);
+        appState = { ...cloneDefault(), ...data };
+        appState.scannedItems = normalizeCards(appState.scannedItems);
+        appState.bossesDefeated = normalizeBossIds(appState.bossesDefeated);
+        saveState();
+        closeModal();
+        applyDimensionTheme(true);
+        renderGarage();
+        renderArenaLobby();
+        sendToast('Backup Restaurado!', 'Seu progresso foi carregado com sucesso.', 'portal', '💾');
+      } catch (e) {
+        sendToast('Código Inválido', 'Verifique se copiou o código completo.', 'danger', '⚠️');
+      }
+    }
+
+    function openResetModal() {
+      playSFX('click');
+      openModal(`
+        <div class="bg-panel border border-rose-500/60 rounded-2xl p-4 space-y-3 text-center">
+          <div class="text-3xl">⚠️</div>
+          <h3 class="text-base font-black text-white">Resetar Progresso?</h3>
+          <p class="text-xs text-slate-300">Isso apagará seu XP, cartas, tarefas, relíquias e chefes derrotados neste aparelho.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="closeModal()" class="py-2.5 rounded-xl bg-slate-800 text-white font-bold text-xs">Cancelar</button>
+            <button type="button" onclick="confirmResetApp()" class="py-2.5 rounded-xl bg-rose-600 text-white font-black text-xs">Sim, Resetar</button>
+          </div>
+        </div>`);
+    }
+
+    function confirmResetApp() {
+      appState = cloneDefault();
+      exploredSet = new Set();
+      saveState();
+      closeModal();
+      applyDimensionTheme(false);
+      renderGarage();
+      renderArenaLobby();
+      sendToast('Progresso Resetado', 'Console reiniciado na Dimensão C-137.', 'warn', '🗑️');
+    }
+
+    // =========================================================================
+    // 12. NAVIGATION & SAFE INITIALIZATION
+    // =========================================================================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      saveState();
+      ['scanner', 'meeseeks', 'portal', 'garage', 'citadel'].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tabId);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.style.borderColor = active ? 'var(--accent)' : 'transparent';
+        btn.style.color = active ? 'var(--accent)' : '#94a3b8';
+        btn.style.background = active ? 'rgba(255,255,255,0.04)' : 'transparent';
+      });
+      if (tabId === 'meeseeks') renderMeeseeksList();
+      if (tabId === 'portal') { resizePortalCanvas(); revealFogAt(playerPos.x, playerPos.y, 2); spawnInitialRifts(); drawPortalWorld(); }
+      if (tabId === 'garage') renderGarage();
+      if (tabId === 'citadel') renderArenaLobby();
+    }
+
+    function bindEventsSafely() {
+      try {
+        // Bottom Nav
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => { playSFX('click'); switchTab(btn.dataset.tab); });
+        });
+
+        // Header Buttons
+        document.getElementById('btn-open-dimensions').addEventListener('click', openDimensionModal);
+        document.getElementById('btn-toggle-sfx').addEventListener('click', () => { appState.sfxEnabled = !appState.sfxEnabled; saveState(); updateHUD(); playSFX('click'); });
+        document.getElementById('btn-toggle-voice').addEventListener('click', () => { appState.voiceEnabled = !appState.voiceEnabled; saveState(); updateHUD(); playSFX('click'); });
+        document.getElementById('btn-header-notif').addEventListener('click', () => { appState.notifEnabled = !(appState.notifEnabled !== false); saveState(); updateHUD(); playSFX('click'); });
+        document.getElementById('btn-open-backup').addEventListener('click', openBackupModal);
+        document.getElementById('btn-open-reset').addEventListener('click', openResetModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+        document.getElementById('app-modal').addEventListener('click', (e) => { if (e.target.id === 'app-modal') closeModal(); });
+
+        // Scanner
+        const handleFile = (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          loadMobileNetAsync();
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            currentImageDataURL = ev.target.result;
+            const img = document.getElementById('scanner-preview-img');
+            img.src = currentImageDataURL;
+            img.classList.remove('hidden');
+            document.getElementById('scanner-preview-placeholder').classList.add('hidden');
+          };
+          reader.readAsDataURL(file);
+        };
+        document.getElementById('input-camera').addEventListener('change', handleFile);
+        document.getElementById('input-gallery').addEventListener('change', handleFile);
+        document.getElementById('btn-run-scan').addEventListener('click', () => runScan(false));
+        document.getElementById('btn-demo-scan').addEventListener('click', () => runScan(true));
+        document.getElementById('search-encyclopedia').addEventListener('input', renderEncyclopedia);
+        document.getElementById('filter-rarity').addEventListener('change', renderEncyclopedia);
+        document.getElementById('filter-dim').addEventListener('change', renderEncyclopedia);
+
+        // Meeseeks
+        document.getElementById('btn-test-meeseeks-voice').addEventListener('click', () => speakMeeseeks('Eu sou o Senhor Meeseeks! Olhe para mim!', 1));
+        document.querySelectorAll('.time-preset').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedTaskMin = parseInt(btn.dataset.min, 10) || 15;
+            selectedTaskDiff = btn.dataset.diff || 'Normal';
+            document.getElementById('input-custom-min').value = '';
+            document.querySelectorAll('.time-preset').forEach(b => {
+              const act = b === btn;
+              b.className = act ? 'time-preset px-2.5 py-1.5 rounded-lg bg-meeseeks text-space border border-meeseeks text-xs font-black' : 'time-preset px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300';
+            });
+          });
+        });
+        document.getElementById('form-meeseeks').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('input-task-title').value.trim();
+          if (!title) return;
+          const customMin = parseInt(document.getElementById('input-custom-min').value, 10);
+          const minutes = customMin > 0 ? customMin : selectedTaskMin;
+          const xp = minutes >= 40 ? 150 : minutes >= 15 ? 100 : 70;
+          appState.meeseeksTasks.unshift({ id: 'task_' + Date.now(), title, minutes, diff: selectedTaskDiff, xp, createdAt: Date.now() });
+          saveState();
+          document.getElementById('input-task-title').value = '';
+          playSFX('poof');
+          speakMeeseeks(`Eu sou o Senhor Meeseeks! Pode deixar comigo: ${title}!`, 1);
+          renderMeeseeksList();
+        });
+
+        // Portal Map
+        document.getElementById('btn-toggle-fullscreen').addEventListener('click', () => {
+          const w = document.getElementById('portal-map-wrapper');
+          const isFs = w.classList.toggle('map-fullscreen');
+          document.getElementById('btn-toggle-fullscreen').textContent = isFs ? '✕ Sair' : '⛶ Tela Cheia';
+          setTimeout(() => { resizePortalCanvas(); drawPortalWorld(); }, 60);
+        });
+        document.getElementById('btn-zoom-in').addEventListener('click', () => { mapZoom = Math.min(2.2, +(mapZoom + 0.2).toFixed(1)); document.getElementById('zoom-label').textContent = `${mapZoom.toFixed(1)}x`; drawPortalWorld(); });
+        document.getElementById('btn-zoom-out').addEventListener('click', () => { mapZoom = Math.max(0.5, +(mapZoom - 0.2).toFixed(1)); document.getElementById('zoom-label').textContent = `${mapZoom.toFixed(1)}x`; drawPortalWorld(); });
+        document.getElementById('btn-radar-pulse').addEventListener('click', () => { playSFX('scan'); radarPulseRadius = 15; });
+        document.getElementById('btn-track-char').addEventListener('click', spawnNearbyCharRift);
+        document.getElementById('btn-mode-sim').addEventListener('click', () => setMapMode('sim'));
+        document.getElementById('btn-mode-gps').addEventListener('click', () => setMapMode('gps'));
+        document.querySelectorAll('.dpad-btn').forEach(btn => {
+          const step = () => {
+            const d = btn.dataset.dir;
+            if (d === 'up') movePlayer(0, -45);
+            if (d === 'down') movePlayer(0, 45);
+            if (d === 'left') movePlayer(-45, 0);
+            if (d === 'right') movePlayer(45, 0);
+          };
+          btn.addEventListener('click', step);
+        });
+        window.addEventListener('resize', () => { if (appState.activeTab === 'portal') { resizePortalCanvas(); drawPortalWorld(); } });
+
+        // Garage
+        document.querySelectorAll('.gsub-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchGarageSub(btn.dataset.gsub));
+        });
+        document.getElementById('btn-fuse-cards').addEventListener('click', fuseSelectedCards);
+        document.getElementById('btn-forge-relics').addEventListener('click', forgeDuplicateRelics);
+
+        // Arena
+        document.getElementById('btn-auto-deck').addEventListener('click', () => { playSFX('click'); renderArenaLobby(); sendToast('Auto Time', 'Suas 3 cartas mais fortes estão prontas!', 'portal', '⚡'); });
+        document.getElementById('btn-quick-battle').addEventListener('click', startQuickBattle);
+        document.getElementById('btn-flee-battle').addEventListener('click', () => { battleState = null; document.getElementById('arena-battle').classList.add('hidden'); document.getElementById('arena-lobby').classList.remove('hidden'); playSFX('click'); });
+        document.getElementById('btn-act-attack').addEventListener('click', () => playerBattleAction('attack'));
+        document.getElementById('btn-act-shield').addEventListener('click', () => playerBattleAction('shield'));
+        document.getElementById('btn-act-ultimate').addEventListener('click', () => playerBattleAction('ultimate'));
+        document.getElementById('btn-act-partner').addEventListener('click', () => playerBattleAction('partner'));
+        document.getElementById('btn-act-swap').addEventListener('click', () => playerBattleAction('swap'));
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    }
+
+    function portalLoop() {
+      portalAnimAngle += 0.04;
+      if (appState.activeTab === 'portal') drawPortalWorld();
+      requestAnimationFrame(portalLoop);
+    }
+
+    window.onload = function () {
+      bindEventsSafely();
+      spawnInitialRifts();
+      applyDimensionTheme(false);
+      switchTab(appState.activeTab || 'scanner');
+      setInterval(() => { if (appState.activeTab === 'meeseeks') renderMeeseeksList(); }, 10000);
+      portalLoop();
+    };
+  </script>
+</body>
+</html>
